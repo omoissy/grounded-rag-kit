@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    volumes:
+      - hf-cache:/models
+      - ./docs:/app/docs:ro          # swap in your own documents
+    environment:
+      GRK_INDEX_DIR: /tmp/grk_index
+  demo:
+    build: .
+    command: ["python", "app.py"]
+    ports: ["7860:7860"]
+    volumes:
+      - hf-cache:/models
+      - ./docs:/app/docs:ro
+    environment:
+      GRADIO_SERVER_NAME: 0.0.0.0
+      GRK_INDEX_DIR: /tmp/grk_index_demo
+
+volumes:
+  hf-cache:

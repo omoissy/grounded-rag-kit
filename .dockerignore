@@ -1,0 +1,9 @@
+.git
+.venv
+venv
+.grk_index*
+.bench_cache
+reports
+assets
+tests
+**/__pycache__

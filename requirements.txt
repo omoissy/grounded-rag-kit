@@ -1,0 +1,9 @@
+# For Hugging Face Spaces (CPU). Locally, prefer: pip install -e ".[app]"
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+numpy>=1.26
+rank-bm25>=0.2.2
+pypdf>=4.0
+sentence-transformers>=3.0
+transformers>=4.45
+gradio>=5.0
