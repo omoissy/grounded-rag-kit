@@ -56,3 +56,10 @@ def test_chunk_strategies_cover_all_text():
         joined = " ".join(c.text for c in chunks)
         assert "number 0 " in joined and "number 39 " in joined
         assert max(len(c.text.split()) for c in chunks) <= 30 + 6
+
+
+def test_split_claims_attaches_trailing_markers():
+    from grounded_rag.nli import split_claims
+
+    claims = split_claims("Compliance prevents 120 fatalities each year. [1] Test oxygen first [2].")
+    assert claims == [("Compliance prevents 120 fatalities each year.", [1]), ("Test oxygen first.", [2])]

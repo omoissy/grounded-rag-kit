@@ -38,7 +38,7 @@ class Config:
     num_threads: int = 4
     # Verification + selective answering
     verify: bool = True  # NLI check of each answer sentence against its cited chunks
-    nli_model: str = "cross-encoder/nli-deberta-v3-small"
+    nli_model: str = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
     calibration: str = "configs/calibration.json"  # fitted on the dev split by "grk bench"; optional
     min_confidence: float = 0.5  # used when no calibration file exists
     seed: int = 13

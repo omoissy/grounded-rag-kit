@@ -1,4 +1,8 @@
-"""Claim-level verification with an NLI cross-encoder (default: DeBERTa-v3-small trained on SNLI+MNLI).
+"""Claim-level verification with an NLI cross-encoder (default: DeBERTa-v3-base trained on MNLI+FEVER+ANLI).
+
+Why this model: cross-encoder/nli-deberta-v3-small (SNLI+MNLI) labels a claim "neutral" as soon as the premise
+holds more than the claim, even when the claim is copied verbatim from it. Passages are multi-sentence, so that
+model under-reported groundedness badly (see docs/REPORT.md, error analysis).
 
 Each answer sentence is a claim. For every claim we ask: does a cited chunk entail it?
   groundedness       share of claims entailed by at least one retrieved chunk
@@ -20,12 +24,18 @@ ENTAIL_THRESHOLD = 0.5
 
 def split_claims(answer: str) -> list[tuple[str, list[int]]]:
     """Return (claim text, [cited passage numbers]) for each sentence with real content."""
-    out = []
+    out: list[tuple[str, list[int]]] = []
     for s in sentences(answer):
+        lead = re.match(r"^(\s*\[\d+\])+", s)
+        if lead and out:  # "... each year. [1] Next claim" -> [1] belongs to the previous sentence
+            out[-1][1].extend(int(m) for m in re.findall(r"\d+", lead.group(0)))
+            s = s[lead.end() :]
         marks = [int(m) for m in re.findall(r"\[(\d+)\]", s)]
         text = re.sub(r"\s*\[\d+\]", "", s).strip()
         if len(tokens(text)) >= 2:
             out.append((text, marks))
+        elif marks and out:  # "... each year. [1]" -> the marker belongs to the previous sentence
+            out[-1][1].extend(marks)
     return out
 
 
@@ -34,7 +44,7 @@ class NLIVerifier:
         from sentence_transformers import CrossEncoder
 
         self.name = model
-        self.model = CrossEncoder(model, device="cpu")
+        self.model = CrossEncoder(model, device="cpu", model_kwargs={"dtype": "float32"})
         labels = {v.lower(): k for k, v in self.model.model.config.id2label.items()}
         self.entail_idx = labels["entailment"]
 

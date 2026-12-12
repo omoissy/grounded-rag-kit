@@ -17,7 +17,7 @@ llm_dtype: float32
 max_new_tokens: 160
 num_threads: 4
 verify: true
-nli_model: cross-encoder/nli-deberta-v3-small
+nli_model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
 calibration: configs/calibration.json
 min_confidence: 0.5
 seed: 13

@@ -9,7 +9,8 @@ import numpy as np
 from grounded_rag.bench.stats import bootstrap_ci, holm, paired_test
 from grounded_rag.evaluate import answer_row, load_questions
 from grounded_rag.guardrail import PRIOR, Guardrail
-from grounded_rag.pipeline import RAG
+from grounded_rag.pipeline import RAG, cited_numbers
+from grounded_rag.retriever import Hit
 
 
 def run_arm(arm: dict, questions: list[dict], ctx) -> list[dict]:
@@ -31,11 +32,17 @@ def run_arm(arm: dict, questions: list[dict], ctx) -> list[dict]:
     )
     rag.retriever.reranker = ctx.reranker if cfg.reranker else None
     rag.index()
+    stale = [i for i, r in done.items() if r.get("nli_model") != ctx.verifier.name]
+    for i in stale:  # verifier changed: re-check the cached answers, do not regenerate them
+        reverify(done[i], rag, ctx.verifier)
+    if stale:
+        path.write_text("".join(json.dumps(done[i]) + "\n" for i in done))
     with path.open("a") as fh:
         for q in questions:
             if q["id"] in done:
                 continue
             row = answer_row(q, rag.ask(q["question"]))
+            row["nli_model"] = ctx.verifier.name
             done[q["id"]] = row
             fh.write(json.dumps(row) + "\n")
             fh.flush()
@@ -45,6 +52,17 @@ def run_arm(arm: dict, questions: list[dict], ctx) -> list[dict]:
                 flush=True,
             )
     return [done[q["id"]] for q in questions]
+
+
+def reverify(row: dict, rag: RAG, verifier) -> None:
+    """Recompute NLI verification for a cached answer with the current verifier (generation is untouched)."""
+    by_id = {c.id: c for c in rag.retriever.chunks}
+    hits = [Hit(by_id[h["id"]], h["score"], 0.0, 0.0) for h in row["retrieved"]]
+    if not row["features"]["model_abstained"]:
+        v = verifier.verify(row["raw"], [h.chunk.text for h in hits], cited_numbers(row["raw"], hits))
+        row["verification"] = {k: val for k, val in v.items() if k != "claims"}
+        row["features"]["grounded"] = v["groundedness"]
+    row["nli_model"] = verifier.name
 
 
 def arm_metrics(rows: list[dict], ctx) -> dict:
