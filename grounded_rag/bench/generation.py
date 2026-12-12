@@ -20,7 +20,7 @@ def run_arm(arm: dict, questions: list[dict], ctx) -> list[dict]:
     )
     overrides = {k: v for k, v in arm.items() if k != "name"}
     cfg = ctx.base.replace(**overrides, index_dir=str(ctx.cache / f"index_{arm['name']}"))
-    gen = ctx.generator(cfg.llm_model) if cfg.generator == "hf" else None
+    gen = ctx.generator(cfg.llm_model, cfg.llm_dtype) if cfg.generator == "hf" else None
     rag = RAG(
         cfg,
         embedder=ctx.embedder,

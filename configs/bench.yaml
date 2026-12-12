@@ -44,6 +44,7 @@ osha:
       reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
     - name: qwen1.5b-rerank
       llm_model: Qwen/Qwen2.5-1.5B-Instruct
+      llm_dtype: bfloat16          # fp32 1.5B ran out of RAM on the shared 15 GB box
       reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
   generation_compare:
     - [qwen0.5b-rerank, qwen0.5b-hybrid]

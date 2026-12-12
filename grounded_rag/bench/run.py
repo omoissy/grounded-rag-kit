@@ -59,14 +59,14 @@ class Context:
             self._verifier = NLIVerifier(self.base.nli_model)
         return self._verifier
 
-    def generator(self, model: str):
-        if model not in self._gens:
+    def generator(self, model: str, dtype: str = "float32"):
+        key = f"{model}:{dtype}"
+        if key not in self._gens:
             from grounded_rag.generator import HFGenerator
 
-            self._gens = {
-                model: HFGenerator(model, self.base.max_new_tokens, self.base.num_threads)
-            }  # one LLM in RAM
-        return self._gens[model]
+            self._gens.clear()  # keep one LLM in RAM
+            self._gens[key] = HFGenerator(model, self.base.max_new_tokens, self.base.num_threads, dtype)
+        return self._gens[key]
 
 
 def _sha(path: Path) -> str:

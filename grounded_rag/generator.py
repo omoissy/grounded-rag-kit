@@ -53,7 +53,11 @@ class HFGenerator(LLMGenerator):
     """Local open model via transformers, greedy decoding, CPU."""
 
     def __init__(
-        self, model: str = "Qwen/Qwen2.5-0.5B-Instruct", max_new_tokens: int = 160, num_threads: int = 4
+        self,
+        model: str = "Qwen/Qwen2.5-0.5B-Instruct",
+        max_new_tokens: int = 160,
+        num_threads: int = 4,
+        dtype: str = "float32",
     ):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -62,7 +66,7 @@ class HFGenerator(LLMGenerator):
         torch.set_num_threads(max(1, num_threads))
         self.name, self.torch, self.max_new_tokens = model, torch, max_new_tokens
         self.tok = AutoTokenizer.from_pretrained(model)
-        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=torch.float32).eval()
+        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=getattr(torch, dtype)).eval()
 
     def complete(self, messages: list[dict], max_new_tokens: int) -> str:
         prompt = self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
@@ -113,7 +117,7 @@ class ExtractiveGenerator:
 
 def make_generator(cfg):
     if cfg.generator == "hf":
-        return HFGenerator(cfg.llm_model, cfg.max_new_tokens, cfg.num_threads)
+        return HFGenerator(cfg.llm_model, cfg.max_new_tokens, cfg.num_threads, cfg.llm_dtype)
     if cfg.generator == "openai":
         return OpenAICompatGenerator(cfg.openai_base_url, cfg.openai_model, cfg.max_new_tokens)
     if cfg.generator == "extractive":

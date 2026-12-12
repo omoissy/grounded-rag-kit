@@ -33,6 +33,7 @@ class Config:
     llm_model: str = "Qwen/Qwen2.5-0.5B-Instruct"
     openai_base_url: str = "http://localhost:11434/v1"
     openai_model: str = "qwen2.5:1.5b"
+    llm_dtype: str = "float32"  # "bfloat16" halves RAM for bigger models on CPU
     max_new_tokens: int = 160
     num_threads: int = 4
     # Verification + selective answering
