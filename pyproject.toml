@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grounded-rag-kit"
+version = "0.1.0"
+description = "Cited answers over your own documents, on free open models, with an abstain-and-human-review guardrail and a built-in eval."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "omoissy" }]
+keywords = ["rag", "retrieval", "llm", "evaluation", "guardrails", "citations", "open-source-llm"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "pyyaml>=6",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "rank-bm25>=0.2.2",
+  "pypdf>=4.0",
+  "sentence-transformers>=3.0",
+  "transformers>=4.45",
+  "torch>=2.2",
+]
+
+[project.optional-dependencies]
+app = ["gradio>=5.0"]
+dev = ["pytest>=8", "ruff>=0.5", "httpx>=0.27"]
+
+[project.scripts]
+grk = "grounded_rag.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/omoissy/grounded-rag-kit"
+Issues = "https://github.com/omoissy/grounded-rag-kit/issues"
+
+[tool.setuptools.packages.find]
+include = ["grounded_rag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # line length is handled by ruff format

@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+.grk_index*/
+.pytest_cache/
+.ruff_cache/
+reports/ci/
+reports/dev.*
+flagged/
+.gradio/

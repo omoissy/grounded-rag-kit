@@ -1,0 +1,22 @@
+# Default pipeline: free, CPU-only, no API keys. Every field is documented in grounded_rag/config.py.
+docs_dir: docs
+index_dir: .grk_index
+chunker: fixed
+chunk_words: 120
+chunk_overlap: 30
+embedder: st
+embed_model: BAAI/bge-small-en-v1.5
+retrieval_mode: hybrid
+reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+rerank_candidates: 20
+top_k: 4
+hyde: false
+generator: hf
+llm_model: Qwen/Qwen2.5-0.5B-Instruct
+max_new_tokens: 160
+num_threads: 4
+verify: true
+nli_model: cross-encoder/nli-deberta-v3-small
+calibration: configs/calibration.json
+min_confidence: 0.5
+seed: 13
