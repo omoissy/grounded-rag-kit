@@ -9,3 +9,4 @@ reports/ci/
 reports/dev.*
 flagged/
 .gradio/
+.bench_cache/
