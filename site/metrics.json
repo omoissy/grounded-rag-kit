@@ -1,0 +1,18 @@
+[
+ {
+  "value": "86%",
+  "label": "answer correctness (25/29 answerable questions)"
+ },
+ {
+  "value": "100%",
+  "label": "answers cite the right source file"
+ },
+ {
+  "value": "82% / 75%",
+  "label": "abstain precision / recall on unanswerable questions"
+ },
+ {
+  "value": "2.79 s",
+  "label": "median time per answer on CPU (p95 4.47 s)"
+ }
+]

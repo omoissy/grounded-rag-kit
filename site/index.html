@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grounded-rag-kit: cited answers that know when to say "not enough evidence"</title>
+<meta name="description" content="Recorded outputs of an open-source RAG pipeline on free CPU models: cited answers, NLI checks and calibrated abstention.">
+<meta name="theme-color" content="#0b5fff">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">open source · free models · CPU only</p>
+  <h1>grounded-rag-kit</h1>
+  <p class="lead">Answers you can check. Every answer cites the file and page, and weak evidence is withheld and sent to a human.</p>
+  <div class="links">
+    <a class="btn primary" href="https://github.com/omoissy/grounded-rag-kit">GitHub repo</a>
+    <a class="btn" href="https://colab.research.google.com/github/omoissy/grounded-rag-kit/blob/main/notebooks/quickstart.ipynb">Open in Colab</a>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="try">
+    <h2 id="try">Tap a question</h2>
+    <p class="note">These are real outputs recorded from the default pipeline on six public OSHA fact sheets. Nothing is typed by hand. Green dot: answered. Red dot: withheld for review.</p>
+    <div id="chips" class="chips" role="list"></div>
+    <article id="result" class="result" aria-live="polite" hidden></article>
+  </section>
+
+  <section id="live" aria-labelledby="livetitle" hidden>
+    <h2 id="livetitle">Ask your own question</h2>
+    <form id="liveform" class="liveform">
+      <label for="liveq" class="sr">Question</label>
+      <input id="liveq" type="text" maxlength="500" placeholder="Ask about the documents…" autocomplete="off" required>
+      <button class="btn primary" type="submit">Ask</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="steps">
+      <li><b>Hybrid retrieval</b><span>BM25 and bge-small vectors, fused by rank.</span></li>
+      <li><b>Rerank</b><span>A cross-encoder re-scores the top candidates.</span></li>
+      <li><b>NLI check</b><span>Each claim is checked against its cited text.</span></li>
+      <li><b>Calibrated abstain</b><span>Below the threshold, the answer is withheld.</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="nums">
+    <h2 id="nums">Measured results</h2>
+    <div id="metrics" class="metrics"></div>
+    <p id="meta" class="note"></p>
+  </section>
+
+  <section class="demo-gif" aria-labelledby="gif">
+    <h2 id="gif">The local app</h2>
+    <img src="demo.gif" alt="Screen recording of the Gradio app answering a question and flagging another for human review" loading="lazy" width="880" height="720">
+  </section>
+</main>
+
+<footer>
+  <p>MIT licensed. Sample documents are public-domain U.S. government works. <a href="https://github.com/omoissy/grounded-rag-kit/blob/main/docs/REPORT.md">Read the tech report</a>.</p>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

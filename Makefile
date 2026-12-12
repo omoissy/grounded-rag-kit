@@ -1,4 +1,4 @@
-.PHONY: install index ask eval eval-fixture bench test lint serve demo fetch docker
+.PHONY: demo-site install index ask eval eval-fixture bench test lint serve demo fetch docker
 
 install:  ## install with demo + dev extras
 	pip install -e ".[app,dev]"
@@ -30,6 +30,9 @@ serve:  ## FastAPI on :8000
 
 demo:  ## Gradio on :7860
 	python app.py
+
+demo-site:  ## re-record site/demo.json from the real pipeline (needs the models; about 1 min on CPU)
+	python scripts/export_demo.py
 
 fetch:  ## re-download / verify the sample OSHA PDFs
 	python scripts/fetch_docs.py

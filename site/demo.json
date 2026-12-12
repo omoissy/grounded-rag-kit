@@ -1,0 +1,282 @@
+{
+ "generated_utc": "2026-12-12T07:22:49+00:00",
+ "git_sha": "253f502054b8649c3242defd94a6c366eef1db53",
+ "models": {
+  "generator": "Qwen/Qwen2.5-0.5B-Instruct",
+  "embedder": "BAAI/bge-small-en-v1.5",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "nli": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+ },
+ "hardware": "Intel(R) Xeon(R) Processor, 8 vCPU, CPU only (Linux)",
+ "threshold": 0.4299,
+ "items": [
+  {
+   "question": "Who is allowed to remove a lockout/tagout device?",
+   "answerable_in_corpus": true,
+   "answer": "The passage states that \"only the worker who applied a lockout/tagout device\" can remove a lockout/tagout device.",
+   "raw_model_answer": "The passage states that \"only the worker who applied a lockout/tagout device\" can remove a lockout/tagout device.",
+   "abstained": false,
+   "needs_review": false,
+   "confidence": 0.777,
+   "reasons": [],
+   "latency_s": 3.228,
+   "citations": [
+    {
+     "n": 1,
+     "source": "lockout-tagout.pdf",
+     "locator": "p. 2",
+     "snippet": "Establish a policy that permits only the worker who applied a lockout/tagout device to remove it."
+    }
+   ]
+  },
+  {
+   "question": "In what order should the atmosphere of a permit space be tested?",
+   "answerable_in_corpus": true,
+   "answer": "The atmosphere of a permit space should be tested in the following order: (1) for oxygen, (2) for combustible gases, and then (3) for toxic gases and vapors.",
+   "raw_model_answer": "The atmosphere of a permit space should be tested in the following order: (1) for oxygen, (2) for combustible gases, and then (3) for toxic gases and vapors.",
+   "abstained": false,
+   "needs_review": false,
+   "confidence": 0.801,
+   "reasons": [],
+   "latency_s": 3.729,
+   "citations": [
+    {
+     "n": 1,
+     "source": "confined-space-atmospheric-testing.pdf",
+     "locator": "p. 1",
+     "snippet": "Test the atmosphere in the following order: (1) for oxygen, (2) for combustible gases, and then (3) for toxic gases and vapors.2 The testing results -- the actual test concentrations -- must"
+    }
+   ]
+  },
+  {
+   "question": "What are the initial symptoms of carbon monoxide poisoning?",
+   "answerable_in_corpus": true,
+   "answer": "Initial symptoms of carbon monoxide poisoning may include headache, fatigue, dizziness, drowsiness, or nausea. Sudden chest pain may occur in people with angina.",
+   "raw_model_answer": "Initial symptoms of carbon monoxide poisoning may include headache, fatigue, dizziness, drowsiness, or nausea. Sudden chest pain may occur in people with angina.",
+   "abstained": false,
+   "needs_review": false,
+   "confidence": 0.801,
+   "reasons": [],
+   "latency_s": 3.772,
+   "citations": [
+    {
+     "n": 1,
+     "source": "carbon-monoxide.pdf",
+     "locator": "p. 1",
+     "snippet": "Besides tightness across the chest, initial symptoms of CO poisoning may include headache, fatigue, dizziness, drowsiness, or nausea."
+    }
+   ]
+  },
+  {
+   "question": "What is the OSHA permissible exposure limit for carbon monoxide?",
+   "answerable_in_corpus": true,
+   "answer": "The OSHA permissible exposure limit for carbon monoxide is 50 parts per million (ppm).",
+   "raw_model_answer": "The OSHA permissible exposure limit for carbon monoxide is 50 parts per million (ppm).",
+   "abstained": false,
+   "needs_review": false,
+   "confidence": 0.665,
+   "reasons": [],
+   "latency_s": 2.795,
+   "citations": [
+    {
+     "n": 1,
+     "source": "carbon-monoxide.pdf",
+     "locator": "p. 2",
+     "snippet": "The OSHA PEL for CO is 50 parts per million (ppm)."
+    }
+   ]
+  },
+  {
+   "question": "Is hydrogen sulfide heavier or lighter than air?",
+   "answerable_in_corpus": true,
+   "answer": "Hydrogen sulfide is heavier than air. According to the passage, \"hydrogen-sulfide.pdf, p. 1\" states that \"sulfide is heavier than air and may travel along the ground.\"",
+   "raw_model_answer": "Hydrogen sulfide is heavier than air. According to the passage, \"hydrogen-sulfide.pdf, p. 1\" states that \"sulfide is heavier than air and may travel along the ground.\"",
+   "abstained": false,
+   "needs_review": false,
+   "confidence": 0.536,
+   "reasons": [],
+   "latency_s": 4.578,
+   "citations": [
+    {
+     "n": 1,
+     "source": "hydrogen-sulfide.pdf",
+     "locator": "p. 1",
+     "snippet": "sulfide is heavier than air and may travel along the ground."
+    }
+   ]
+  },
+  {
+   "question": "What is the best way to control amputations caused by stationary machinery?",
+   "answerable_in_corpus": true,
+   "answer": "The best way to control amputations caused by stationary machinery is through the use of guards, which provide physical barriers that prevent access to hazardous areas and restrict workers' ability to bypass, remove, or tamper with them. Guards should be secure and strong, and they should not obstruct the operator's view or prevent employees from working. Additionally, devices can interrupt the normal operation of the machinery and replace or supplement guards where necessary.",
+   "raw_model_answer": "The best way to control amputations caused by stationary machinery is through the use of guards, which provide physical barriers that prevent access to hazardous areas and restrict workers' ability to bypass, remove, or tamper with them. Guards should be secure and strong, and they should not obstruct the operator's view or prevent employees from working. Additionally, devices can interrupt the normal operation of the machinery and replace or supplement guards where necessary.",
+   "abstained": false,
+   "needs_review": false,
+   "confidence": 0.782,
+   "reasons": [],
+   "latency_s": 6.552,
+   "citations": [
+    {
+     "n": 1,
+     "source": "amputations.pdf",
+     "locator": "p. 2",
+     "snippet": "Guards provide physical barriers that prevent access to hazardous areas."
+    }
+   ]
+  },
+  {
+   "question": "How many areas must lockout/tagout training cover at minimum?",
+   "answerable_in_corpus": true,
+   "answer": "At least three areas: aspects of the employer's energy control program; elements of the energy control procedure relevant to the employee's duties or assignment; and the various requirements of the OSHA standards related to lockout/tagout.",
+   "raw_model_answer": "At least three areas: aspects of the employer's energy control program; elements of the energy control procedure relevant to the employee's duties or assignment; and the various requirements of the OSHA standards related to lockout/tagout.",
+   "abstained": false,
+   "needs_review": false,
+   "confidence": 0.799,
+   "reasons": [],
+   "latency_s": 3.803,
+   "citations": [
+    {
+     "n": 1,
+     "source": "lockout-tagout.pdf",
+     "locator": "p. 1",
+     "snippet": "The training must cover at least three areas: aspects of the employer’s energy control program; elements of the energy control procedure relevant to the employee’s duties or assignment; and the various requirements of the OSHA standards re…"
+    }
+   ]
+  },
+  {
+   "question": "At what concentration is hydrogen sulfide immediately dangerous to life and health?",
+   "answerable_in_corpus": true,
+   "answer": "Not enough evidence in the documents to answer this.",
+   "raw_model_answer": "At concentrations greater than 50 ppm (parts per million), hydrogen sulfide is immediately dangerous to life and health.",
+   "abstained": true,
+   "needs_review": true,
+   "confidence": 0.332,
+   "reasons": [
+    "confidence 0.33 < 0.43 (weakest signal: grounded 0.00)"
+   ],
+   "latency_s": 2.826,
+   "citations": [
+    {
+     "n": 1,
+     "source": "hydrogen-sulfide.pdf",
+     "locator": "p. 1",
+     "snippet": "Therefore, DO NOT rely on your sense of smell to indicate the continuing presence of hydrogen sulfide or to warn of hazardous concentrations."
+    },
+    {
+     "n": 2,
+     "source": "hydrogen-sulfide.pdf",
+     "locator": "p. 1",
+     "snippet": "Health effects of H2S exposure Hydrogen sulfide is both an irritant and a chemical asphyxiant with effects on both oxygen utilization and the central nervous system."
+    }
+   ]
+  },
+  {
+   "question": "What is the OSHA permissible exposure limit for benzene?",
+   "answerable_in_corpus": false,
+   "answer": "Not enough evidence in the documents to answer this.",
+   "raw_model_answer": "Not enough evidence exists to determine the exact permissible exposure limit for benzene based on the provided context.",
+   "abstained": true,
+   "needs_review": true,
+   "confidence": 0.0,
+   "reasons": [
+    "model found no answer in the evidence"
+   ],
+   "latency_s": 2.435,
+   "citations": [
+    {
+     "n": 1,
+     "source": "carbon-monoxide.pdf",
+     "locator": "p. 2",
+     "snippet": "OSHA standards prohibit worker exposure to more than 50 parts of CO gas per million parts of air averaged during an 8-hour time period."
+    },
+    {
+     "n": 2,
+     "source": "carbon-monoxide.pdf",
+     "locator": "p. 2",
+     "snippet": "What are the OSHA standards for CO exposure?"
+    }
+   ]
+  },
+  {
+   "question": "What is the OSHA action level for airborne lead?",
+   "answerable_in_corpus": false,
+   "answer": "Not enough evidence in the documents to answer this.",
+   "raw_model_answer": "The OSHA action level for airborne lead is 10 ppb.",
+   "abstained": true,
+   "needs_review": true,
+   "confidence": 0.181,
+   "reasons": [
+    "confidence 0.18 < 0.43 (weakest signal: grounded 0.00)"
+   ],
+   "latency_s": 2.421,
+   "citations": [
+    {
+     "n": 1,
+     "source": "carbon-monoxide.pdf",
+     "locator": "p. 2",
+     "snippet": "The OSHA PEL for CO is 50 parts per million (ppm)."
+    },
+    {
+     "n": 2,
+     "source": "hydrogen-sulfide.pdf",
+     "locator": "p. 2",
+     "snippet": "OSHA’s Confined Spaces standard contains specific requirements for identifying, monitoring and entering confined spaces."
+    }
+   ]
+  },
+  {
+   "question": "At what depth does a trench require a protective system?",
+   "answerable_in_corpus": false,
+   "answer": "Not enough evidence in the documents to answer this.",
+   "raw_model_answer": "A trench requires a protective system when it is deeper than 4 feet (1.2 meters).",
+   "abstained": true,
+   "needs_review": true,
+   "confidence": 0.178,
+   "reasons": [
+    "confidence 0.18 < 0.43 (weakest signal: grounded 0.00)"
+   ],
+   "latency_s": 2.628,
+   "citations": [
+    {
+     "n": 1,
+     "source": "hydrogen-sulfide.pdf",
+     "locator": "p. 2",
+     "snippet": "If the gas cannot be removed, the person entering the space/area must use appropriate respiratory protection and any other necessary personal protective equipment, rescue and communication equipment."
+    },
+    {
+     "n": 2,
+     "source": "hydrogen-sulfide.pdf",
+     "locator": "p. 2",
+     "snippet": "If the gas cannot be removed, the person entering the space/area must use appropriate respiratory protection and any other necessary personal protective equipment, rescue and communication"
+    }
+   ]
+  },
+  {
+   "question": "How often must respirator fit testing be repeated?",
+   "answerable_in_corpus": false,
+   "answer": "Not enough evidence in the documents to answer this.",
+   "raw_model_answer": "Respirator fit testing must be repeated every 5 years.",
+   "abstained": true,
+   "needs_review": true,
+   "confidence": 0.161,
+   "reasons": [
+    "confidence 0.16 < 0.43 (weakest signal: grounded 0.00)"
+   ],
+   "latency_s": 2.254,
+   "citations": [
+    {
+     "n": 1,
+     "source": "hydrogen-sulfide.pdf",
+     "locator": "p. 2",
+     "snippet": "life of thirty minutes, or 2) a combination full facepiece pressure demand supplied-air respirator with an auxiliary self-contained air supply."
+    },
+    {
+     "n": 2,
+     "source": "confined-space-atmospheric-testing.pdf",
+     "locator": "p. 1",
+     "snippet": "atmosphere in the following order: (1) for oxygen, (2) for combustible gases, and then (3) for toxic gases and vapors.2 The testing results -- the actual test concentrations -- must be recorded on the permit near the levels identified for…"
+    }
+   ]
+  }
+ ]
+}
