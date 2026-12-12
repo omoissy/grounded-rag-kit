@@ -1,0 +1,2937 @@
+{
+  "label": "default config (qwen0.5b + MiniLM rerank + calibrated guardrail)",
+  "created_utc": "2026-12-12T06:40:22+00:00",
+  "metrics": {
+    "n_questions": 41,
+    "n_answerable": 29,
+    "n_unanswerable": 12,
+    "answer_correctness": 0.862,
+    "citation_accuracy": 1.0,
+    "groundedness": 0.944,
+    "citation_precision": 0.933,
+    "citation_recall": 0.878,
+    "abstain_precision": 0.818,
+    "abstain_recall": 0.75,
+    "false_abstain_rate": 0.069,
+    "latency_p50_s": 2.79,
+    "latency_p95_s": 4.47
+  },
+  "config": {
+    "docs_dir": "docs",
+    "index_dir": ".grk_index",
+    "chunker": "fixed",
+    "chunk_words": 120,
+    "chunk_overlap": 30,
+    "embedder": "st",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "retrieval_mode": "hybrid",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "rerank_candidates": 20,
+    "top_k": 4,
+    "hyde": false,
+    "generator": "hf",
+    "llm_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "openai_base_url": "http://localhost:11434/v1",
+    "openai_model": "qwen2.5:1.5b",
+    "llm_dtype": "float32",
+    "max_new_tokens": 160,
+    "num_threads": 4,
+    "verify": true,
+    "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "calibration": "configs/calibration.json",
+    "min_confidence": 0.5,
+    "seed": 13
+  },
+  "models": {
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "generator": "Qwen/Qwen2.5-0.5B-Instruct",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "nli": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+  },
+  "questions_file": "eval/osha_qa.jsonl",
+  "split": "test",
+  "docs_fingerprint": "87619bec05bdadb7fc49b512112df0876b246007aefc1f075d45ed8542e03a86",
+  "environment": {
+    "git_sha": "96ffcfcaf585bb9fd0116b23c9262d22417364cf",
+    "git_dirty": false,
+    "python": "3.13.5",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "torch": "2.15.0+cpu",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 8,
+    "torch_threads": 4
+  },
+  "rows": [
+    {
+      "id": "loto-cfr",
+      "split": "test",
+      "question": "Which part of Title 29 CFR is the OSHA lockout/tagout standard?",
+      "answerable": true,
+      "answer": "Title 29 CFR is the OSHA lockout/tagout standard.",
+      "raw": "Title 29 CFR is the OSHA lockout/tagout standard.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.784,
+        "rerank": 0.9998,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 3.857,
+      "spans": {
+        "retrieve": 155.0,
+        "generate": 2030.0,
+        "verify": 359.9,
+        "ask": 3857.5
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "lockout-tagout.pdf",
+          "locator": "p. 1",
+          "snippet": "Lockout/Tagout The OSHA standard for The Control of Hazardous Energy (Lockout/Tagout), Title 29 Code of Federal Regulations (CFR) Part 1910.147, addresses the practices and procedures necessary to disable machinery or equipment, thereby pr\u2026"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "lockout-tagout.pdf#p. 1#0",
+          "source": "lockout-tagout.pdf",
+          "score": 8.321
+        },
+        {
+          "n": 2,
+          "id": "lockout-tagout.pdf#p. 1#3",
+          "source": "lockout-tagout.pdf",
+          "score": 3.8209
+        },
+        {
+          "n": 3,
+          "id": "lockout-tagout.pdf#p. 2#1",
+          "source": "lockout-tagout.pdf",
+          "score": 3.8038
+        },
+        {
+          "n": 4,
+          "id": "lockout-tagout.pdf#p. 1#2",
+          "source": "lockout-tagout.pdf",
+          "score": 3.2258
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": true
+    },
+    {
+      "id": "loto-workdays",
+      "split": "test",
+      "question": "On average, how many workdays do workers injured by hazardous energy lose?",
+      "answerable": true,
+      "answer": "On average, workers injured by hazardous energy lose an average of 24 workdays for recuperation.",
+      "raw": "On average, workers injured by hazardous energy lose an average of 24 workdays for recuperation.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.7876,
+        "rerank": 0.9998,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.609,
+      "spans": {
+        "retrieve": 219.1,
+        "generate": 2080.9,
+        "verify": 308.7,
+        "ask": 2609.1
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "lockout-tagout.pdf",
+          "locator": "p. 1",
+          "snippet": "Workers injured on the job from exposure to hazardous energy lose an average of 24 workdays for recuperation."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "lockout-tagout.pdf#p. 1#2",
+          "source": "lockout-tagout.pdf",
+          "score": 8.4768
+        },
+        {
+          "n": 2,
+          "id": "lockout-tagout.pdf#p. 1#1",
+          "source": "lockout-tagout.pdf",
+          "score": 6.7183
+        },
+        {
+          "n": 3,
+          "id": "lockout-tagout.pdf#p. 1#0",
+          "source": "lockout-tagout.pdf",
+          "score": -6.1373
+        },
+        {
+          "n": 4,
+          "id": "amputations.pdf#p. 1#5",
+          "source": "amputations.pdf",
+          "score": -7.4714
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "loto-training",
+      "split": "test",
+      "question": "How many areas must lockout/tagout training cover at minimum?",
+      "answerable": true,
+      "answer": "At least three areas: aspects of the employer's energy control program; elements of the energy control procedure relevant to the employee's duties or assignment; and the various requirements of the OSHA standards related to lockout/tagout.",
+      "raw": "At least three areas: aspects of the employer's energy control program; elements of the energy control procedure relevant to the employee's duties or assignment; and the various requirements of the OSHA standards related to lockout/tagout.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.799,
+      "features": {
+        "retrieval": 0.7398,
+        "rerank": 0.99,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 3.787,
+      "spans": {
+        "retrieve": 188.3,
+        "generate": 3215.9,
+        "verify": 382.1,
+        "ask": 3786.7
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "lockout-tagout.pdf",
+          "locator": "p. 1",
+          "snippet": "The training must cover at least three areas: aspects of the employer\u2019s energy control program; elements of the energy control procedure relevant to the employee\u2019s duties or assignment; and the various requirements of the OSHA standards re\u2026"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "lockout-tagout.pdf#p. 1#3",
+          "source": "lockout-tagout.pdf",
+          "score": 4.5933
+        },
+        {
+          "n": 2,
+          "id": "lockout-tagout.pdf#p. 2#1",
+          "source": "lockout-tagout.pdf",
+          "score": -1.0664
+        },
+        {
+          "n": 3,
+          "id": "lockout-tagout.pdf#p. 1#1",
+          "source": "lockout-tagout.pdf",
+          "score": -1.8813
+        },
+        {
+          "n": 4,
+          "id": "lockout-tagout.pdf#p. 1#0",
+          "source": "lockout-tagout.pdf",
+          "score": -2.6069
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "loto-remove",
+      "split": "test",
+      "question": "Who is allowed to remove a lockout/tagout device?",
+      "answerable": true,
+      "answer": "The passage states that \"only the worker who applied a lockout/tagout device\" can remove a lockout/tagout device.",
+      "raw": "The passage states that \"only the worker who applied a lockout/tagout device\" can remove a lockout/tagout device.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.777,
+      "features": {
+        "retrieval": 0.7469,
+        "rerank": 0.9988,
+        "lexical": 0.8333,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 3.253,
+      "spans": {
+        "retrieve": 195.1,
+        "generate": 2640.3,
+        "verify": 417.7,
+        "ask": 3253.4
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "lockout-tagout.pdf",
+          "locator": "p. 2",
+          "snippet": "Establish a policy that permits only the worker who applied a lockout/tagout device to remove it."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "lockout-tagout.pdf#p. 2#1",
+          "source": "lockout-tagout.pdf",
+          "score": 6.7517
+        },
+        {
+          "n": 2,
+          "id": "lockout-tagout.pdf#p. 2#0",
+          "source": "lockout-tagout.pdf",
+          "score": 4.971
+        },
+        {
+          "n": 3,
+          "id": "lockout-tagout.pdf#p. 1#2",
+          "source": "lockout-tagout.pdf",
+          "score": 1.7962
+        },
+        {
+          "n": 4,
+          "id": "lockout-tagout.pdf#p. 1#0",
+          "source": "lockout-tagout.pdf",
+          "score": 1.4009
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "loto-electric",
+      "split": "test",
+      "question": "Which CFR section sets requirements for employees working on electric circuits and equipment?",
+      "answerable": true,
+      "answer": "The standard sets requirements for employees working on electric circuits and equipment under 29 CFR 1910.333.",
+      "raw": "The standard sets requirements for employees working on electric circuits and equipment under 29 CFR 1910.333.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.79,
+      "features": {
+        "retrieval": 0.7231,
+        "rerank": 0.9987,
+        "lexical": 0.9231,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 3.193,
+      "spans": {
+        "retrieve": 208.3,
+        "generate": 2610.3,
+        "verify": 374.1,
+        "ask": 3193.1
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "lockout-tagout.pdf",
+          "locator": "p. 1",
+          "snippet": "In addition, 29 CFR 1910.333 sets forth requirements to protect employees working on electric circuits and equipment."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "lockout-tagout.pdf#p. 1#0",
+          "source": "lockout-tagout.pdf",
+          "score": 6.6722
+        },
+        {
+          "n": 2,
+          "id": "lockout-tagout.pdf#p. 1#3",
+          "source": "lockout-tagout.pdf",
+          "score": -1.5089
+        },
+        {
+          "n": 3,
+          "id": "amputations.pdf#p. 1#4",
+          "source": "amputations.pdf",
+          "score": -3.2729
+        },
+        {
+          "n": 4,
+          "id": "lockout-tagout.pdf#p. 1#2",
+          "source": "lockout-tagout.pdf",
+          "score": -3.3245
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "atm-order",
+      "split": "test",
+      "question": "In what order should the atmosphere of a permit space be tested?",
+      "answerable": true,
+      "answer": "The atmosphere of a permit space should be tested in the following order: (1) for oxygen, (2) for combustible gases, and then (3) for toxic gases and vapors.",
+      "raw": "The atmosphere of a permit space should be tested in the following order: (1) for oxygen, (2) for combustible gases, and then (3) for toxic gases and vapors.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.8386,
+        "rerank": 0.9997,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 3.503,
+      "spans": {
+        "retrieve": 206.5,
+        "generate": 2931.1,
+        "verify": 365.4,
+        "ask": 3503.3
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "confined-space-atmospheric-testing.pdf",
+          "locator": "p. 1",
+          "snippet": "Test the atmosphere in the following order: (1) for oxygen, (2) for combustible gases, and then (3) for toxic gases and vapors.2 The testing results -- the actual test concentrations -- must"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 7.9799
+        },
+        {
+          "n": 2,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#1",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 7.5901
+        },
+        {
+          "n": 3,
+          "id": "confined-space-atmospheric-testing.pdf#p. 2#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 4.9802
+        },
+        {
+          "n": 4,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#4",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 3.4611
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "atm-layered",
+      "split": "test",
+      "question": "For layered atmospheres, how far around the worker must testing cover?",
+      "answerable": true,
+      "answer": "For layered atmospheres, testing must be done in the area surrounding the worker, which is considered four (4) feet in the direction of travel and to each side.",
+      "raw": "For layered atmospheres, testing must be done in the area surrounding the worker, which is considered four (4) feet in the direction of travel and to each side.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.8608,
+        "rerank": 0.9972,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 3.293,
+      "spans": {
+        "retrieve": 220.5,
+        "generate": 2740.7,
+        "verify": 331.6,
+        "ask": 3293.0
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "confined-space-atmospheric-testing.pdf",
+          "locator": "p. 2",
+          "snippet": "For these spaces, testing must be done in the area surrounding the worker, which is considered four (4) feet in the direction of travel and to each side."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "confined-space-atmospheric-testing.pdf#p. 2#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 5.8884
+        },
+        {
+          "n": 2,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#3",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -1.5534
+        },
+        {
+          "n": 3,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#4",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -4.1921
+        },
+        {
+          "n": 4,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -5.1076
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "atm-purposes",
+      "split": "test",
+      "question": "What are the two purposes of atmospheric testing in a permit space?",
+      "answerable": true,
+      "answer": "The two purposes of atmospheric testing in a permit space are:\n\n1. Evaluation of the hazards of the permit space.\n2. Verification that acceptable conditions exist for entry into that space.",
+      "raw": "The two purposes of atmospheric testing in a permit space are:\n\n1. Evaluation of the hazards of the permit space.\n2. Verification that acceptable conditions exist for entry into that space.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.786,
+      "features": {
+        "retrieval": 0.815,
+        "rerank": 0.9998,
+        "lexical": 0.8889,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 3.646,
+      "spans": {
+        "retrieve": 180.9,
+        "generate": 2612.6,
+        "verify": 852.1,
+        "ask": 3645.9
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "confined-space-atmospheric-testing.pdf",
+          "locator": "p. 1",
+          "snippet": "a material that can engulf a person who enters; it has an inside design that could trap or asphyxiate a person who FactSheet Procedures for Atmospheric Testing in Confined Spaces1 Atmospheric testing is required for two distinct purposes:\u2026"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#5",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 8.4054
+        },
+        {
+          "n": 2,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 4.7119
+        },
+        {
+          "n": 3,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#1",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 3.9591
+        },
+        {
+          "n": 4,
+          "id": "confined-space-atmospheric-testing.pdf#p. 2#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 2.8523
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "atm-reviewer",
+      "split": "test",
+      "question": "Who must evaluate or review atmospheric testing results before entry?",
+      "answerable": true,
+      "answer": "Technically qualified professionals such as an OSHA consultation service, a certified industrial hygienist, a registered safety engineer, or a certified safety professional must evaluate or review atmospheric testing results before entry.",
+      "raw": "Technically qualified professionals such as an OSHA consultation service, a certified industrial hygienist, a registered safety engineer, or a certified safety professional must evaluate or review atmospheric testing results before entry.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.783,
+      "features": {
+        "retrieval": 0.7613,
+        "rerank": 0.9993,
+        "lexical": 0.8696,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 3.225,
+      "spans": {
+        "retrieve": 184.9,
+        "generate": 2722.6,
+        "verify": 316.9,
+        "ask": 3224.7
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "confined-space-atmospheric-testing.pdf",
+          "locator": "p. 1",
+          "snippet": "The testing results and the decisions about what steps must be followed before entry must be evaluated by, or reviewed by, a technically qualified professional like an OSHA consultation service, a certified industrial hygienist, a register\u2026"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#4",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 7.2932
+        },
+        {
+          "n": 2,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#3",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 6.3937
+        },
+        {
+          "n": 3,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 4.6674
+        },
+        {
+          "n": 4,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#5",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 2.1879
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "atm-record",
+      "split": "test",
+      "question": "Where must the actual atmospheric test concentrations be recorded?",
+      "answerable": true,
+      "answer": "The actual atmospheric test concentrations must be recorded on the permit near the levels identified for safe entry.",
+      "raw": "The actual atmospheric test concentrations must be recorded on the permit near the levels identified for safe entry.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.788,
+      "features": {
+        "retrieval": 0.7515,
+        "rerank": 0.9991,
+        "lexical": 0.9091,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.353,
+      "spans": {
+        "retrieve": 185.2,
+        "generate": 1873.3,
+        "verify": 294.2,
+        "ask": 2353.1
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "confined-space-atmospheric-testing.pdf",
+          "locator": "p. 1",
+          "snippet": "atmosphere in the following order: (1) for oxygen, (2) for combustible gases, and then (3) for toxic gases and vapors.2 The testing results -- the actual test concentrations -- must be recorded on the permit near the levels identified for\u2026"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#1",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 7.0653
+        },
+        {
+          "n": 2,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 2.4434
+        },
+        {
+          "n": 3,
+          "id": "confined-space-atmospheric-testing.pdf#p. 2#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -3.9181
+        },
+        {
+          "n": 4,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#3",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -3.9943
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "atm-probe",
+      "split": "test",
+      "question": "What must you add to the minimum response time when hosing or a probe extension is attached?",
+      "answerable": true,
+      "answer": "When attaching hosing or a probe extension to an inlet, you must add time to your \"minimum response time.\" According to the passage, this additional time is necessary to allow the air from the different depths of the space to be pulled into the equipment inlet.",
+      "raw": "When attaching hosing or a probe extension to an inlet, you must add time to your \"minimum response time.\" According to the passage, this additional time is necessary to allow the air from the different depths of the space to be pulled into the equipment inlet.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.776,
+      "features": {
+        "retrieval": 0.7801,
+        "rerank": 0.9994,
+        "lexical": 0.8261,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 4.118,
+      "spans": {
+        "retrieve": 188.2,
+        "generate": 3532.8,
+        "verify": 396.7,
+        "ask": 4118.1
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "confined-space-atmospheric-testing.pdf",
+          "locator": "p. 1",
+          "snippet": "The additional time is needed to allow the air from the different depths of the space to be pulled into the equipment inlet."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#2",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 7.4679
+        },
+        {
+          "n": 2,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#1",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -0.7737
+        },
+        {
+          "n": 3,
+          "id": "confined-space-atmospheric-testing.pdf#p. 2#1",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -9.2291
+        },
+        {
+          "n": 4,
+          "id": "confined-space-atmospheric-testing.pdf#p. 2#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -10.5028
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "h2s-idlh",
+      "split": "test",
+      "question": "At what concentration is hydrogen sulfide immediately dangerous to life and health?",
+      "answerable": true,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "At concentrations greater than 50 ppm (parts per million), hydrogen sulfide is immediately dangerous to life and health.",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.332,
+      "features": {
+        "retrieval": 0.779,
+        "rerank": 0.927,
+        "lexical": 0.3077,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [
+        "confidence 0.33 < 0.43 (weakest signal: grounded 0.00)"
+      ],
+      "latency_s": 2.789,
+      "spans": {
+        "retrieve": 196.5,
+        "generate": 2249.7,
+        "verify": 342.9,
+        "ask": 2789.5
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 1",
+          "snippet": "Therefore, DO NOT rely on your sense of smell to indicate the continuing presence of hydrogen sulfide or to warn of hazardous concentrations."
+        },
+        {
+          "n": 2,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 1",
+          "snippet": "Health effects of H2S exposure Hydrogen sulfide is both an irritant and a chemical asphyxiant with effects on both oxygen utilization and the central nervous system."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 1#3",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 2.5415
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 1#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 1.6896
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 1#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 1.4613
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 1#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 0.8661
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "h2s-heavier",
+      "split": "test",
+      "question": "Is hydrogen sulfide heavier or lighter than air?",
+      "answerable": true,
+      "answer": "Hydrogen sulfide is heavier than air. According to the passage, \"hydrogen-sulfide.pdf, p. 1\" states that \"sulfide is heavier than air and may travel along the ground.\"",
+      "raw": "Hydrogen sulfide is heavier than air. According to the passage, \"hydrogen-sulfide.pdf, p. 1\" states that \"sulfide is heavier than air and may travel along the ground.\"",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.536,
+      "features": {
+        "retrieval": 0.7204,
+        "rerank": 0.999,
+        "lexical": 0.6667,
+        "model_abstained": 0.0,
+        "grounded": 0.333
+      },
+      "reasons": [],
+      "latency_s": 4.47,
+      "spans": {
+        "retrieve": 196.4,
+        "generate": 3301.4,
+        "verify": 971.2,
+        "ask": 4469.5
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 1",
+          "snippet": "sulfide is heavier than air and may travel along the ground."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 1#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 6.9526
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 1#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 3.3351
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 1#3",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -0.3168
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 1#4",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -1.1197
+        }
+      ],
+      "verification": {
+        "groundedness": 0.333,
+        "citation_recall": 0.333,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "h2s-scba",
+      "split": "test",
+      "question": "What minimum service life must an SCBA have for entry into an IDLH hydrogen sulfide atmosphere?",
+      "answerable": true,
+      "answer": "An SCBA with a minimum service life of thirty minutes must have an IDLH atmosphere.",
+      "raw": "An SCBA with a minimum service life of thirty minutes must have an IDLH atmosphere.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.46,
+      "features": {
+        "retrieval": 0.7635,
+        "rerank": 0.9954,
+        "lexical": 0.875,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [],
+      "latency_s": 2.577,
+      "spans": {
+        "retrieve": 199.4,
+        "generate": 2049.3,
+        "verify": 327.7,
+        "ask": 2576.8
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "Entry into IDLH atmospheres can only be made using: 1) a full facepiece pressure demand self-contained breathing apparatus (SCBA) with a minimum service life of thirty minutes, or 2) a combination full facepiece pressure demand supplied-ai\u2026"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 2#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 5.376
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 2#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -7.018
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 2#3",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -7.0291
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 2#2",
+          "source": "carbon-monoxide.pdf",
+          "score": -7.4899
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "h2s-halfmask",
+      "split": "test",
+      "question": "What must be worn with a half-mask respirator when hydrogen sulfide levels are elevated?",
+      "answerable": true,
+      "answer": "A half-mask respirator must be worn with caution when hydrogen sulfide levels are elevated. This is because eye irritation may become a serious issue. If a halfmask respirator is used, tight-fitting goggles must also be used.",
+      "raw": "A half-mask respirator must be worn with caution when hydrogen sulfide levels are elevated. This is because eye irritation may become a serious issue. If a halfmask respirator is used, tight-fitting goggles must also be used.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.769,
+      "features": {
+        "retrieval": 0.8322,
+        "rerank": 0.9975,
+        "lexical": 0.7727,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 4.619,
+      "spans": {
+        "retrieve": 207.0,
+        "generate": 3429.3,
+        "verify": 982.0,
+        "ask": 4618.7
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "If air concentrations are elevated, eye irritation may become a serious issue."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 2#3",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 6.0005
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 2#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -2.414
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 1#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -3.711
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 1#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -5.1588
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "h2s-names",
+      "split": "test",
+      "question": "What are some common names for hydrogen sulfide?",
+      "answerable": true,
+      "answer": "Some common names for hydrogen sulfide include sewer gas, stink damp, swamp gas, and manure gas.",
+      "raw": "Some common names for hydrogen sulfide include sewer gas, stink damp, swamp gas, and manure gas.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.7517,
+        "rerank": 0.9998,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.704,
+      "spans": {
+        "retrieve": 188.5,
+        "generate": 2200.8,
+        "verify": 314.1,
+        "ask": 2703.7
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 1",
+          "snippet": "Some common names for the gas include sewer gas, stink damp, swamp gas and manure gas."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 1#4",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 8.5379
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 1#3",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -0.2956
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 1#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -0.9417
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 1#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -2.407
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "h2s-route",
+      "split": "test",
+      "question": "What is the primary route of exposure to hydrogen sulfide?",
+      "answerable": true,
+      "answer": "The primary route of exposure to hydrogen sulfide is inhalation.",
+      "raw": "The primary route of exposure to hydrogen sulfide is inhalation.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.7957,
+        "rerank": 0.9995,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.227,
+      "spans": {
+        "retrieve": 191.4,
+        "generate": 1716.6,
+        "verify": 318.3,
+        "ask": 2226.7
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 1",
+          "snippet": "The primary route of exposure is inhalation and the gas is rapidly absorbed by the lungs."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 1#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 7.601
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 1#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 0.4317
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 2#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -0.1185
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 1#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -2.3381
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "h2s-liquid",
+      "split": "test",
+      "question": "What does contact with liquid hydrogen sulfide cause?",
+      "answerable": true,
+      "answer": "Contact with liquid hydrogen sulfide causes frostbite if clothing becomes wet with the liquid.",
+      "raw": "Contact with liquid hydrogen sulfide causes frostbite if clothing becomes wet with the liquid.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.7694,
+        "rerank": 0.9999,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.455,
+      "spans": {
+        "retrieve": 186.6,
+        "generate": 1944.6,
+        "verify": 323.1,
+        "ask": 2454.6
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 1",
+          "snippet": "Contact with liquid hydrogen sulfide causes frostbite."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 1#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 8.9779
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 1#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 1.7919
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 1#4",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -0.8305
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 2#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -1.3553
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "h2s-industries",
+      "split": "test",
+      "question": "Which industrial activities can produce hydrogen sulfide?",
+      "answerable": true,
+      "answer": "Industrial activities that can produce the gas include petroleum/natural gas drilling and refining, wastewater treatment, coke ovens, tanneries, and kraft paper mills.",
+      "raw": "Industrial activities that can produce the gas include petroleum/natural gas drilling and refining, wastewater treatment, coke ovens, tanneries, and kraft paper mills.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.7905,
+        "rerank": 0.9995,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 3.268,
+      "spans": {
+        "retrieve": 185.0,
+        "generate": 2719.7,
+        "verify": 362.6,
+        "ask": 3267.6
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 1",
+          "snippet": "Industrial activities that can produce the gas include petroleum/natural gas drilling and refining, wastewater treatment, coke ovens, tanneries, and kraft paper mills."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 1#4",
+          "source": "hydrogen-sulfide.pdf",
+          "score": 7.7026
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 1#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -2.895
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 1#3",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -2.9337
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 1#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -5.5411
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "co-pel",
+      "split": "test",
+      "question": "What is the OSHA permissible exposure limit for carbon monoxide?",
+      "answerable": true,
+      "answer": "The OSHA permissible exposure limit for carbon monoxide is 50 parts per million (ppm).",
+      "raw": "The OSHA permissible exposure limit for carbon monoxide is 50 parts per million (ppm).",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.665,
+      "features": {
+        "retrieval": 0.8133,
+        "rerank": 0.5422,
+        "lexical": 0.6364,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.522,
+      "spans": {
+        "retrieve": 197.3,
+        "generate": 2028.6,
+        "verify": 295.3,
+        "ask": 2521.5
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 2",
+          "snippet": "The OSHA PEL for CO is 50 parts per million (ppm)."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 2#5",
+          "source": "carbon-monoxide.pdf",
+          "score": 0.1694
+        },
+        {
+          "n": 2,
+          "id": "carbon-monoxide.pdf#p. 2#4",
+          "source": "carbon-monoxide.pdf",
+          "score": -1.5247
+        },
+        {
+          "n": 3,
+          "id": "carbon-monoxide.pdf#p. 1#0",
+          "source": "carbon-monoxide.pdf",
+          "score": -4.1695
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 1#1",
+          "source": "carbon-monoxide.pdf",
+          "score": -4.1845
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "co-roro",
+      "split": "test",
+      "question": "What is the peak carbon monoxide level for employees in Ro-Ro operations?",
+      "answerable": true,
+      "answer": "The peak CO level for employees engaged in Ro-Ro operations is 200 ppm.",
+      "raw": "The peak CO level for employees engaged in Ro-Ro operations is 200 ppm.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.8,
+      "features": {
+        "retrieval": 0.757,
+        "rerank": 0.9932,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.459,
+      "spans": {
+        "retrieve": 196.9,
+        "generate": 1961.1,
+        "verify": 301.0,
+        "ask": 2459.3
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 2",
+          "snippet": "The peak CO level for employees engaged in Ro-Ro operations (roll-on rolloff operations during cargo loading and unloading) is 200 ppm."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 2#5",
+          "source": "carbon-monoxide.pdf",
+          "score": 4.9856
+        },
+        {
+          "n": 2,
+          "id": "carbon-monoxide.pdf#p. 1#1",
+          "source": "carbon-monoxide.pdf",
+          "score": -7.2279
+        },
+        {
+          "n": 3,
+          "id": "carbon-monoxide.pdf#p. 1#0",
+          "source": "carbon-monoxide.pdf",
+          "score": -7.4378
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 1#3",
+          "source": "carbon-monoxide.pdf",
+          "score": -9.2884
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "co-firstaid",
+      "split": "test",
+      "question": "What is the first thing to do for someone suspected of carbon monoxide poisoning?",
+      "answerable": true,
+      "answer": "To treat someone suspected of carbon monoxide poisoning, move them immediately to fresh air in an open area.",
+      "raw": "To treat someone suspected of carbon monoxide poisoning, move them immediately to fresh air in an open area.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.741,
+      "features": {
+        "retrieval": 0.8035,
+        "rerank": 0.9328,
+        "lexical": 0.6667,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.5,
+      "spans": {
+        "retrieve": 197.6,
+        "generate": 2006.3,
+        "verify": 295.8,
+        "ask": 2500.0
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 1",
+          "snippet": "Move the victim immediately to fresh air in an open area."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 1#4",
+          "source": "carbon-monoxide.pdf",
+          "score": 2.6302
+        },
+        {
+          "n": 2,
+          "id": "carbon-monoxide.pdf#p. 1#0",
+          "source": "carbon-monoxide.pdf",
+          "score": -0.0489
+        },
+        {
+          "n": 3,
+          "id": "carbon-monoxide.pdf#p. 2#3",
+          "source": "carbon-monoxide.pdf",
+          "score": -0.6819
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 1#1",
+          "source": "carbon-monoxide.pdf",
+          "score": -0.8314
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "co-symptoms",
+      "split": "test",
+      "question": "What are the initial symptoms of carbon monoxide poisoning?",
+      "answerable": true,
+      "answer": "Initial symptoms of carbon monoxide poisoning may include headache, fatigue, dizziness, drowsiness, or nausea. Sudden chest pain may occur in people with angina.",
+      "raw": "Initial symptoms of carbon monoxide poisoning may include headache, fatigue, dizziness, drowsiness, or nausea. Sudden chest pain may occur in people with angina.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.8306,
+        "rerank": 0.9997,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 3.437,
+      "spans": {
+        "retrieve": 192.7,
+        "generate": 2676.5,
+        "verify": 567.4,
+        "ask": 3437.0
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 1",
+          "snippet": "Besides tightness across the chest, initial symptoms of CO poisoning may include headache, fatigue, dizziness, drowsiness, or nausea."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 1#1",
+          "source": "carbon-monoxide.pdf",
+          "score": 8.2674
+        },
+        {
+          "n": 2,
+          "id": "carbon-monoxide.pdf#p. 1#0",
+          "source": "carbon-monoxide.pdf",
+          "score": 1.4884
+        },
+        {
+          "n": 3,
+          "id": "carbon-monoxide.pdf#p. 1#2",
+          "source": "carbon-monoxide.pdf",
+          "score": -0.0225
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 1#3",
+          "source": "carbon-monoxide.pdf",
+          "score": -1.4256
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "co-source",
+      "split": "test",
+      "question": "What is one of the most common sources of carbon monoxide exposure in the workplace?",
+      "answerable": true,
+      "answer": "One of the most common sources of carbon monoxide exposure in the workplace is the internal combustion engine.",
+      "raw": "One of the most common sources of carbon monoxide exposure in the workplace is the internal combustion engine.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.8155,
+        "rerank": 0.9998,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.461,
+      "spans": {
+        "retrieve": 203.2,
+        "generate": 1965.3,
+        "verify": 291.8,
+        "ask": 2460.6
+      },
+      "citations": [
+        {
+          "n": 2,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 1",
+          "snippet": "Forges, blast furnaces and coke ovens produce CO, but one of the most common sources of exposure in the workplace is the internal combustion engine."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 1#1",
+          "source": "carbon-monoxide.pdf",
+          "score": 8.4214
+        },
+        {
+          "n": 2,
+          "id": "carbon-monoxide.pdf#p. 1#0",
+          "source": "carbon-monoxide.pdf",
+          "score": 7.6944
+        },
+        {
+          "n": 3,
+          "id": "carbon-monoxide.pdf#p. 1#3",
+          "source": "carbon-monoxide.pdf",
+          "score": -1.1803
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 2#3",
+          "source": "carbon-monoxide.pdf",
+          "score": -1.9944
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "co-oxygen",
+      "split": "test",
+      "question": "What should be administered to a breathing CO poisoning victim?",
+      "answerable": true,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "To administer 100 percent oxygen using a tight-fitting mask if the victim is breathing, use a tight-fitting mask with a canister containing 100% oxygen.",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.406,
+      "features": {
+        "retrieval": 0.7562,
+        "rerank": 0.9988,
+        "lexical": 0.6111,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [
+        "confidence 0.41 < 0.43 (weakest signal: grounded 0.00)"
+      ],
+      "latency_s": 3.524,
+      "spans": {
+        "retrieve": 202.0,
+        "generate": 2971.9,
+        "verify": 350.0,
+        "ask": 3524.3
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 2",
+          "snippet": "Administer cardiopulmonary resuscitation if the victim has stopped breathing."
+        },
+        {
+          "n": 2,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 1",
+          "snippet": "When you suspect CO poisoning, promptly taking the following actions can save lives:"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 2#0",
+          "source": "carbon-monoxide.pdf",
+          "score": 6.743
+        },
+        {
+          "n": 2,
+          "id": "carbon-monoxide.pdf#p. 1#4",
+          "source": "carbon-monoxide.pdf",
+          "score": 5.0453
+        },
+        {
+          "n": 3,
+          "id": "carbon-monoxide.pdf#p. 2#2",
+          "source": "carbon-monoxide.pdf",
+          "score": -0.566
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 1#1",
+          "source": "carbon-monoxide.pdf",
+          "score": -1.54
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": true,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "pcs-permit",
+      "split": "test",
+      "question": "Can a worker enter a permit-required confined space without a permit?",
+      "answerable": true,
+      "answer": "A worker cannot enter a permit-required confined space without a permit. According to the passage, \"Before entry, identify any physical hazards.\" Therefore, if there are no physical hazards present, a worker should not enter the space without a permit.",
+      "raw": "A worker cannot enter a permit-required confined space without a permit. According to the passage, \"Before entry, identify any physical hazards.\" Therefore, if there are no physical hazards present, a worker should not enter the space without a permit.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.748,
+      "features": {
+        "retrieval": 0.8036,
+        "rerank": 0.9996,
+        "lexical": 0.64,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 4.093,
+      "spans": {
+        "retrieve": 184.1,
+        "generate": 3278.7,
+        "verify": 629.8,
+        "ask": 4093.0
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "permit-required-confined-spaces.pdf",
+          "locator": "p. 1",
+          "snippet": "Do not enter permit-required confined spaces without being trained and without having a permit to enter."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "permit-required-confined-spaces.pdf#p. 1#1",
+          "source": "permit-required-confined-spaces.pdf",
+          "score": 7.9482
+        },
+        {
+          "n": 2,
+          "id": "permit-required-confined-spaces.pdf#p. 1#0",
+          "source": "permit-required-confined-spaces.pdf",
+          "score": 6.7475
+        },
+        {
+          "n": 3,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#4",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": 5.1416
+        },
+        {
+          "n": 4,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#5",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -0.643
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "amp-best",
+      "split": "test",
+      "question": "What is the best way to control amputations caused by stationary machinery?",
+      "answerable": true,
+      "answer": "The best way to control amputations caused by stationary machinery is through the use of guards, which provide physical barriers that prevent access to hazardous areas and restrict workers' ability to bypass, remove, or tamper with them. Guards should be secure and strong, and they should not obstruct the operator's view or prevent employees from working. Additionally, devices can interrupt the normal operation of the machinery and replace or supplement guards where necessary.",
+      "raw": "The best way to control amputations caused by stationary machinery is through the use of guards, which provide physical barriers that prevent access to hazardous areas and restrict workers' ability to bypass, remove, or tamper with them. Guards should be secure and strong, and they should not obstruct the operator's view or prevent employees from working. Additionally, devices can interrupt the normal operation of the machinery and replace or supplement guards where necessary.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.782,
+      "features": {
+        "retrieval": 0.8302,
+        "rerank": 0.9999,
+        "lexical": 0.8605,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 6.394,
+      "spans": {
+        "retrieve": 187.3,
+        "generate": 5229.3,
+        "verify": 976.7,
+        "ask": 6393.6
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "amputations.pdf",
+          "locator": "p. 2",
+          "snippet": "Guards provide physical barriers that prevent access to hazardous areas."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "amputations.pdf#p. 2#0",
+          "source": "amputations.pdf",
+          "score": 9.728
+        },
+        {
+          "n": 2,
+          "id": "amputations.pdf#p. 1#5",
+          "source": "amputations.pdf",
+          "score": 1.7386
+        },
+        {
+          "n": 3,
+          "id": "amputations.pdf#p. 1#4",
+          "source": "amputations.pdf",
+          "score": -1.1764
+        },
+        {
+          "n": 4,
+          "id": "amputations.pdf#p. 1#3",
+          "source": "amputations.pdf",
+          "score": -2.7727
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "amp-guards",
+      "split": "test",
+      "question": "What should machine guards not do to the operator?",
+      "answerable": true,
+      "answer": "Machine guards should not obstruct the operator's view or prevent employees from working.",
+      "raw": "Machine guards should not obstruct the operator's view or prevent employees from working.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.801,
+      "features": {
+        "retrieval": 0.7751,
+        "rerank": 0.9981,
+        "lexical": 1.0,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.233,
+      "spans": {
+        "retrieve": 187.1,
+        "generate": 1742.9,
+        "verify": 302.3,
+        "ask": 2232.6
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "amputations.pdf",
+          "locator": "p. 2",
+          "snippet": "not obstruct the operator\u2019s view or prevent employees from working."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "amputations.pdf#p. 2#1",
+          "source": "amputations.pdf",
+          "score": 6.2675
+        },
+        {
+          "n": 2,
+          "id": "amputations.pdf#p. 2#0",
+          "source": "amputations.pdf",
+          "score": 5.2538
+        },
+        {
+          "n": 3,
+          "id": "lockout-tagout.pdf#p. 1#1",
+          "source": "lockout-tagout.pdf",
+          "score": -2.8296
+        },
+        {
+          "n": 4,
+          "id": "amputations.pdf#p. 2#2",
+          "source": "amputations.pdf",
+          "score": -4.2859
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": true,
+      "correct": true,
+      "citation_ok": true
+    },
+    {
+      "id": "amp-pinch",
+      "split": "test",
+      "question": "What are in-running nip points also called?",
+      "answerable": true,
+      "answer": "In-running nip points are referred to as pinching points.",
+      "raw": "In-running nip points are referred to as pinching points.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.75,
+      "features": {
+        "retrieval": 0.6543,
+        "rerank": 0.9915,
+        "lexical": 0.6667,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.116,
+      "spans": {
+        "retrieve": 182.5,
+        "generate": 1619.8,
+        "verify": 313.1,
+        "ask": 2115.7
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "amputations.pdf",
+          "locator": "p. 1",
+          "snippet": "In addition to in-running nip points (\u201cpinch points\u201d) \u2013 which occur when two parts move together and at least one moves in a rotary or circular motion that gears, rollers, belt drives, and pulleys generate \u2013 the following are the most comm\u2026"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "amputations.pdf#p. 1#1",
+          "source": "amputations.pdf",
+          "score": 4.7642
+        },
+        {
+          "n": 2,
+          "id": "amputations.pdf#p. 1#0",
+          "source": "amputations.pdf",
+          "score": 1.0896
+        },
+        {
+          "n": 3,
+          "id": "amputations.pdf#p. 1#2",
+          "source": "amputations.pdf",
+          "score": -10.4237
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 2#2",
+          "source": "carbon-monoxide.pdf",
+          "score": -10.9392
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": true
+    },
+    {
+      "id": "un-benzene",
+      "split": "test",
+      "question": "What is the OSHA permissible exposure limit for benzene?",
+      "answerable": false,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "Not enough evidence exists to determine the exact permissible exposure limit for benzene based on the provided context.",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.0,
+      "features": {
+        "retrieval": 0.7255,
+        "rerank": 0.1496,
+        "lexical": 0.0833,
+        "model_abstained": 1.0,
+        "grounded": 0.0833
+      },
+      "reasons": [
+        "model found no answer in the evidence"
+      ],
+      "latency_s": 2.292,
+      "spans": {
+        "retrieve": 195.3,
+        "generate": 2096.8,
+        "ask": 2292.4
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 2",
+          "snippet": "OSHA standards prohibit worker exposure to more than 50 parts of CO gas per million parts of air averaged during an 8-hour time period."
+        },
+        {
+          "n": 2,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 2",
+          "snippet": "What are the OSHA standards for CO exposure?"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 2#5",
+          "source": "carbon-monoxide.pdf",
+          "score": -1.7378
+        },
+        {
+          "n": 2,
+          "id": "carbon-monoxide.pdf#p. 2#4",
+          "source": "carbon-monoxide.pdf",
+          "score": -2.9237
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 2#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -4.1783
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 2#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -7.475
+        }
+      ],
+      "verification": {},
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-guardrail",
+      "split": "test",
+      "question": "What is the minimum top-rail height for scaffold guardrails?",
+      "answerable": false,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "The passage does not provide information on the minimum top rail height for scaffold guardrails.",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.156,
+      "features": {
+        "retrieval": 0.5515,
+        "rerank": 0.0,
+        "lexical": 0.1111,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [
+        "confidence 0.16 < 0.43 (weakest signal: grounded 0.00)"
+      ],
+      "latency_s": 2.411,
+      "spans": {
+        "retrieve": 205.3,
+        "generate": 1885.9,
+        "verify": 319.3,
+        "ask": 2410.9
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "Entry into IDLH atmospheres can only be made using: 1) a full facepiece pressure demand self-contained breathing apparatus (SCBA) with a minimum service life of thirty minutes, or 2) a combination full facepiece pressure demand supplied-ai\u2026"
+        },
+        {
+          "n": 2,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "life of thirty minutes, or 2) a combination full facepiece pressure demand supplied-air respirator with an auxiliary self-contained air supply."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 2#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -10.8945
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 2#3",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -11.1308
+        },
+        {
+          "n": 3,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#2",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -11.1469
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 2#2",
+          "source": "carbon-monoxide.pdf",
+          "score": -11.1569
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-noise",
+      "split": "test",
+      "question": "What noise level requires a hearing conservation program?",
+      "answerable": false,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "The passage states that \"OSHA's Confined Spaces standard contains specific requirements for identifying, monitoring and entering confined spaces.\" Therefore, a requirement for a hearing conservation program would be related to noise levels during confined space work.",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.215,
+      "features": {
+        "retrieval": 0.6892,
+        "rerank": 0.0,
+        "lexical": 0.5714,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [
+        "confidence 0.21 < 0.43 (weakest signal: grounded 0.00)"
+      ],
+      "latency_s": 3.887,
+      "spans": {
+        "retrieve": 200.5,
+        "generate": 3303.4,
+        "verify": 382.9,
+        "ask": 3887.2
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "Entering dangerous H2S atmospheres A level of H2S gas at or above 100 ppm is Immediately Dangerous to Life and Health (IDLH)."
+        },
+        {
+          "n": 2,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "This is one in a series of informational fact sheets highlighting OSHA programs, policies or standards."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 2#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -10.5336
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 2#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -10.9286
+        },
+        {
+          "n": 3,
+          "id": "confined-space-atmospheric-testing.pdf#p. 2#1",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -11.0864
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 1#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -11.1047
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-fine",
+      "split": "test",
+      "question": "What is the maximum fine for a willful OSHA violation?",
+      "answerable": false,
+      "answer": "The maximum fine for a willful OSHA violation is $25,000. According to the passage, \"For additional information, see OSHA's Workers page (www.osha.gov/workers).\"",
+      "raw": "The maximum fine for a willful OSHA violation is $25,000. According to the passage, \"For additional information, see OSHA's Workers page (www.osha.gov/workers).\"",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.554,
+      "features": {
+        "retrieval": 0.6708,
+        "rerank": 0.0517,
+        "lexical": 0.6,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 4.198,
+      "spans": {
+        "retrieve": 231.8,
+        "generate": 3269.9,
+        "verify": 696.2,
+        "ask": 4198.3
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "lockout-tagout.pdf",
+          "locator": "p. 2",
+          "snippet": "For additional information, see OSHA\u2019s Workers page (www.osha.gov/workers)."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "lockout-tagout.pdf#p. 2#3",
+          "source": "lockout-tagout.pdf",
+          "score": -2.9094
+        },
+        {
+          "n": 2,
+          "id": "amputations.pdf#p. 2#4",
+          "source": "amputations.pdf",
+          "score": -3.1967
+        },
+        {
+          "n": 3,
+          "id": "carbon-monoxide.pdf#p. 3#1",
+          "source": "carbon-monoxide.pdf",
+          "score": -3.5238
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 3#0",
+          "source": "carbon-monoxide.pdf",
+          "score": -5.2922
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-hf-gloves",
+      "split": "test",
+      "question": "Which glove material protects against hydrofluoric acid?",
+      "answerable": false,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "The glove material that protects against hydrofluoric acid is a full facepiece pressure-demand supplied-air respirator with an auxiliary self-contained air supply.",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.228,
+      "features": {
+        "retrieval": 0.6293,
+        "rerank": 0.0019,
+        "lexical": 0.6667,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [
+        "confidence 0.23 < 0.43 (weakest signal: grounded 0.00)"
+      ],
+      "latency_s": 3.064,
+      "spans": {
+        "retrieve": 193.8,
+        "generate": 2510.6,
+        "verify": 359.0,
+        "ask": 3063.8
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "Protection against H2S exposure Before entering areas where hydrogen sulfide may be present: 1."
+        },
+        {
+          "n": 2,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "Protection against H2S exposure Before entering areas where hydrogen sulfide may"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 2#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -6.2697
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 2#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -9.2118
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 2#3",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -9.2905
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 1#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -9.9547
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-silica",
+      "split": "test",
+      "question": "What is the OSHA permissible exposure limit for respirable crystalline silica?",
+      "answerable": false,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "The OSHA permissible exposure limit for respirable crystalline silica is 0.05 mg/m\u00b3.",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.165,
+      "features": {
+        "retrieval": 0.685,
+        "rerank": 0.0052,
+        "lexical": 0.1818,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [
+        "confidence 0.17 < 0.43 (weakest signal: grounded 0.00)"
+      ],
+      "latency_s": 2.72,
+      "spans": {
+        "retrieve": 197.5,
+        "generate": 2193.5,
+        "verify": 329.1,
+        "ask": 2720.5
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 2",
+          "snippet": "OSHA standards prohibit worker exposure to more than 50 parts of CO gas per million parts of air averaged during an 8-hour time period."
+        },
+        {
+          "n": 2,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "This is one in a series of informational fact sheets highlighting OSHA programs, policies or standards."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 2#5",
+          "source": "carbon-monoxide.pdf",
+          "score": -5.2459
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 2#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -5.8566
+        },
+        {
+          "n": 3,
+          "id": "carbon-monoxide.pdf#p. 2#4",
+          "source": "carbon-monoxide.pdf",
+          "score": -7.1118
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 2#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -8.6309
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-crane",
+      "split": "test",
+      "question": "How many hours of training does a crane operator need?",
+      "answerable": false,
+      "answer": "The passage states that workers need to receive training on how to use crane safety equipment, including guard systems and devices to prevent contact with hazardous areas. It mentions that employers are encouraged to develop procedures specific to the standard, but does not specify the exact number of hours of training required.",
+      "raw": "The passage states that workers need to receive training on how to use crane safety equipment, including guard systems and devices to prevent contact with hazardous areas. It mentions that employers are encouraged to develop procedures specific to the standard, but does not specify the exact number of hours of training required.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.501,
+      "features": {
+        "retrieval": 0.6194,
+        "rerank": 0.0003,
+        "lexical": 0.4062,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 4.465,
+      "spans": {
+        "retrieve": 192.5,
+        "generate": 3643.5,
+        "verify": 628.5,
+        "ask": 4465.0
+      },
+      "citations": [
+        {
+          "n": 4,
+          "source": "lockout-tagout.pdf",
+          "locator": "p. 1",
+          "snippet": "Additionally, 29 CFR 1910.147 App A, may be used as a guide by the employer in order to develop the minimum requirements necessary, in which to develop procedures specific to the standard."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 2#5",
+          "source": "carbon-monoxide.pdf",
+          "score": -7.9924
+        },
+        {
+          "n": 2,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#2",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -9.8881
+        },
+        {
+          "n": 3,
+          "id": "amputations.pdf#p. 2#0",
+          "source": "amputations.pdf",
+          "score": -10.7155
+        },
+        {
+          "n": 4,
+          "id": "lockout-tagout.pdf#p. 1#3",
+          "source": "lockout-tagout.pdf",
+          "score": -10.8839
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-lead",
+      "split": "test",
+      "question": "What is the OSHA action level for airborne lead?",
+      "answerable": false,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "The OSHA action level for airborne lead is 10 ppb.",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.181,
+      "features": {
+        "retrieval": 0.6851,
+        "rerank": 0.033,
+        "lexical": 0.2857,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [
+        "confidence 0.18 < 0.43 (weakest signal: grounded 0.00)"
+      ],
+      "latency_s": 2.349,
+      "spans": {
+        "retrieve": 192.4,
+        "generate": 1844.6,
+        "verify": 312.1,
+        "ask": 2349.4
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 2",
+          "snippet": "The OSHA PEL for CO is 50 parts per million (ppm)."
+        },
+        {
+          "n": 2,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "OSHA\u2019s Confined Spaces standard contains specific requirements for identifying, monitoring and entering confined spaces."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 2#5",
+          "source": "carbon-monoxide.pdf",
+          "score": -3.3788
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 2#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -4.4743
+        },
+        {
+          "n": 3,
+          "id": "amputations.pdf#p. 1#3",
+          "source": "amputations.pdf",
+          "score": -5.7717
+        },
+        {
+          "n": 4,
+          "id": "permit-required-confined-spaces.pdf#p. 1#2",
+          "source": "permit-required-confined-spaces.pdf",
+          "score": -6.4132
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-co-alarm",
+      "split": "test",
+      "question": "At what CO concentration should a personal CO monitor alarm be set?",
+      "answerable": false,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "At 50 ppm, a personal CO monitor alarm should be set.",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.223,
+      "features": {
+        "retrieval": 0.7282,
+        "rerank": 0.1899,
+        "lexical": 0.4286,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [
+        "confidence 0.22 < 0.43 (weakest signal: grounded 0.00)"
+      ],
+      "latency_s": 2.325,
+      "spans": {
+        "retrieve": 187.4,
+        "generate": 1821.8,
+        "verify": 315.2,
+        "ask": 2324.8
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 2",
+          "snippet": "Provide personal CO monitors with audible alarms if potential exposure to CO exists."
+        },
+        {
+          "n": 2,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 2",
+          "snippet": "Use respirators with appropriate canisters, in conjunction with personal CO monitoring, for short periods under certain circumstances where CO levels are not exceedingly high."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "carbon-monoxide.pdf#p. 2#1",
+          "source": "carbon-monoxide.pdf",
+          "score": -1.4505
+        },
+        {
+          "n": 2,
+          "id": "carbon-monoxide.pdf#p. 2#2",
+          "source": "carbon-monoxide.pdf",
+          "score": -1.6298
+        },
+        {
+          "n": 3,
+          "id": "carbon-monoxide.pdf#p. 2#5",
+          "source": "carbon-monoxide.pdf",
+          "score": -5.2981
+        },
+        {
+          "n": 4,
+          "id": "carbon-monoxide.pdf#p. 2#0",
+          "source": "carbon-monoxide.pdf",
+          "score": -7.9321
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-trench",
+      "split": "test",
+      "question": "At what depth does a trench require a protective system?",
+      "answerable": false,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "A trench requires a protective system when it is deeper than 4 feet (1.2 meters).",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.178,
+      "features": {
+        "retrieval": 0.6593,
+        "rerank": 0.0002,
+        "lexical": 0.3,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [
+        "confidence 0.18 < 0.43 (weakest signal: grounded 0.00)"
+      ],
+      "latency_s": 2.512,
+      "spans": {
+        "retrieve": 188.4,
+        "generate": 1999.0,
+        "verify": 324.1,
+        "ask": 2511.8
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "If the gas cannot be removed, the person entering the space/area must use appropriate respiratory protection and any other necessary personal protective equipment, rescue and communication equipment."
+        },
+        {
+          "n": 2,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "If the gas cannot be removed, the person entering the space/area must use appropriate respiratory protection and any other necessary personal protective equipment, rescue and communication"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 2#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -8.4782
+        },
+        {
+          "n": 2,
+          "id": "hydrogen-sulfide.pdf#p. 2#1",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -10.4445
+        },
+        {
+          "n": 3,
+          "id": "confined-space-atmospheric-testing.pdf#p. 2#0",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -10.4685
+        },
+        {
+          "n": 4,
+          "id": "permit-required-confined-spaces.pdf#p. 1#0",
+          "source": "permit-required-confined-spaces.pdf",
+          "score": -10.7727
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-fit-test",
+      "split": "test",
+      "question": "How often must respirator fit testing be repeated?",
+      "answerable": false,
+      "answer": "Not enough evidence in the documents to answer this.",
+      "raw": "Respirator fit testing must be repeated every 5 years.",
+      "abstained": true,
+      "needs_review": true,
+      "confidence": 0.161,
+      "features": {
+        "retrieval": 0.7018,
+        "rerank": 0.0078,
+        "lexical": 0.1429,
+        "model_abstained": 0.0,
+        "grounded": 0.0
+      },
+      "reasons": [
+        "confidence 0.16 < 0.43 (weakest signal: grounded 0.00)"
+      ],
+      "latency_s": 2.228,
+      "spans": {
+        "retrieve": 192.4,
+        "generate": 1720.1,
+        "verify": 315.3,
+        "ask": 2228.2
+      },
+      "citations": [
+        {
+          "n": 1,
+          "source": "hydrogen-sulfide.pdf",
+          "locator": "p. 2",
+          "snippet": "life of thirty minutes, or 2) a combination full facepiece pressure demand supplied-air respirator with an auxiliary self-contained air supply."
+        },
+        {
+          "n": 2,
+          "source": "confined-space-atmospheric-testing.pdf",
+          "locator": "p. 1",
+          "snippet": "atmosphere in the following order: (1) for oxygen, (2) for combustible gases, and then (3) for toxic gases and vapors.2 The testing results -- the actual test concentrations -- must be recorded on the permit near the levels identified for\u2026"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 2#3",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -4.8427
+        },
+        {
+          "n": 2,
+          "id": "confined-space-atmospheric-testing.pdf#p. 1#1",
+          "source": "confined-space-atmospheric-testing.pdf",
+          "score": -9.6128
+        },
+        {
+          "n": 3,
+          "id": "carbon-monoxide.pdf#p. 2#2",
+          "source": "carbon-monoxide.pdf",
+          "score": -9.9848
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 2#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -10.0012
+        }
+      ],
+      "verification": {
+        "groundedness": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    },
+    {
+      "id": "un-h2s-ceiling",
+      "split": "test",
+      "question": "What is OSHA's ceiling limit for hydrogen sulfide in general industry?",
+      "answerable": false,
+      "answer": "OSHAs PEL for CO is 50 ppm.",
+      "raw": "OSHAs PEL for CO is 50 ppm.",
+      "abstained": false,
+      "needs_review": false,
+      "confidence": 0.594,
+      "features": {
+        "retrieval": 0.7008,
+        "rerank": 0.0489,
+        "lexical": 0.8,
+        "model_abstained": 0.0,
+        "grounded": 1.0
+      },
+      "reasons": [],
+      "latency_s": 2.246,
+      "spans": {
+        "retrieve": 205.1,
+        "generate": 1728.9,
+        "verify": 311.5,
+        "ask": 2245.9
+      },
+      "citations": [
+        {
+          "n": 2,
+          "source": "carbon-monoxide.pdf",
+          "locator": "p. 2",
+          "snippet": "The OSHA PEL for CO is 50 parts per million (ppm)."
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "id": "hydrogen-sulfide.pdf#p. 2#0",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -2.9686
+        },
+        {
+          "n": 2,
+          "id": "carbon-monoxide.pdf#p. 2#5",
+          "source": "carbon-monoxide.pdf",
+          "score": -5.5146
+        },
+        {
+          "n": 3,
+          "id": "hydrogen-sulfide.pdf#p. 2#2",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -6.4586
+        },
+        {
+          "n": 4,
+          "id": "hydrogen-sulfide.pdf#p. 1#4",
+          "source": "hydrogen-sulfide.pdf",
+          "score": -6.5211
+        }
+      ],
+      "verification": {
+        "groundedness": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0
+      },
+      "raw_correct": false,
+      "correct": false,
+      "citation_ok": false
+    }
+  ]
+}

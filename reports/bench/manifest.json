@@ -1,0 +1,243 @@
+{
+  "run_id": "20261212T063441Z-bfa585",
+  "started_utc": "2026-12-12T06:07:47+00:00",
+  "finished_utc": "2026-12-12T06:34:41+00:00",
+  "command": "/workspace/grk-work/venv/bin/grk bench --bench-config configs/bench.yaml",
+  "stages_run": [
+    "beir",
+    "osha_retrieval",
+    "chunking",
+    "generation",
+    "selective",
+    "figures"
+  ],
+  "stage_seconds": {
+    "beir": 770.8,
+    "osha_retrieval": 24.5,
+    "chunking": 20.6,
+    "generation": 797.2,
+    "selective": 0.2,
+    "figures": 0.5
+  },
+  "bench_config": {
+    "path": "configs/bench.yaml",
+    "sha256": "d89f04cb1adaccfd2573402dfa6377216cc7712bb17216681ae39332cfb02d4e",
+    "content": {
+      "seed": 13,
+      "bootstrap_samples": 2000,
+      "permutation_samples": 10000,
+      "base_config": "configs/default.yaml",
+      "out_dir": "reports/bench",
+      "figures_dir": "docs/figures",
+      "cache_dir": ".bench_cache",
+      "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "beir": {
+        "dataset": "scifact",
+        "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+        "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+        "split": "test",
+        "max_queries": null,
+        "hyde_subset": 100,
+        "rerank_candidates": 50,
+        "arms": [
+          "bm25",
+          "dense",
+          "hybrid",
+          "hybrid+rerank",
+          "hybrid+hyde",
+          "hybrid+hyde+rerank"
+        ],
+        "compare": [
+          [
+            "hybrid",
+            "bm25"
+          ],
+          [
+            "hybrid",
+            "dense"
+          ],
+          [
+            "hybrid+rerank",
+            "hybrid"
+          ],
+          [
+            "hybrid+hyde",
+            "hybrid"
+          ],
+          [
+            "hybrid+hyde+rerank",
+            "hybrid+rerank"
+          ]
+        ]
+      },
+      "osha": {
+        "questions": "eval/osha_qa.jsonl",
+        "retrieval_arms": [
+          "bm25",
+          "dense",
+          "hybrid",
+          "hybrid+rerank",
+          "hybrid+hyde",
+          "hybrid+hyde+rerank"
+        ],
+        "compare": [
+          [
+            "hybrid",
+            "bm25"
+          ],
+          [
+            "hybrid",
+            "dense"
+          ],
+          [
+            "hybrid+rerank",
+            "hybrid"
+          ],
+          [
+            "hybrid+hyde",
+            "hybrid"
+          ]
+        ],
+        "chunking": {
+          "strategies": [
+            "fixed",
+            "recursive",
+            "semantic"
+          ],
+          "sizes": [
+            60,
+            120,
+            240
+          ]
+        },
+        "generation_arms": [
+          {
+            "name": "extractive",
+            "generator": "extractive"
+          },
+          {
+            "name": "qwen0.5b-hybrid",
+            "reranker": ""
+          },
+          {
+            "name": "qwen0.5b-rerank",
+            "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "name": "qwen1.5b-rerank",
+            "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "llm_dtype": "bfloat16",
+            "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          }
+        ],
+        "generation_compare": [
+          [
+            "qwen0.5b-rerank",
+            "qwen0.5b-hybrid"
+          ],
+          [
+            "qwen1.5b-rerank",
+            "qwen0.5b-rerank"
+          ],
+          [
+            "qwen0.5b-rerank",
+            "extractive"
+          ]
+        ]
+      },
+      "selective": {
+        "target_risk": 0.2,
+        "bins": 10,
+        "l2": 1.0,
+        "default_arm": "qwen0.5b-rerank",
+        "write_calibration": "configs/calibration.json"
+      }
+    }
+  },
+  "base_config": {
+    "path": "configs/default.yaml",
+    "sha256": "5c26562f8d60f3883fb62ad05414b2da324747608f76e4f58f425b702da281a1",
+    "content": {
+      "docs_dir": "docs",
+      "index_dir": ".grk_index",
+      "chunker": "fixed",
+      "chunk_words": 120,
+      "chunk_overlap": 30,
+      "embedder": "st",
+      "embed_model": "BAAI/bge-small-en-v1.5",
+      "retrieval_mode": "hybrid",
+      "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "rerank_candidates": 20,
+      "top_k": 4,
+      "hyde": false,
+      "generator": "hf",
+      "llm_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "openai_base_url": "http://localhost:11434/v1",
+      "openai_model": "qwen2.5:1.5b",
+      "llm_dtype": "float32",
+      "max_new_tokens": 160,
+      "num_threads": 4,
+      "verify": true,
+      "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "calibration": "configs/calibration.json",
+      "min_confidence": 0.5,
+      "seed": 13
+    }
+  },
+  "seed": 13,
+  "bootstrap_samples": 2000,
+  "permutation_samples": 10000,
+  "models": {
+    "BAAI/bge-small-en-v1.5": {
+      "hf_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "cross-encoder/ms-marco-MiniLM-L-6-v2": {
+      "hf_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    },
+    "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli": {
+      "hf_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb"
+    },
+    "Qwen/Qwen2.5-0.5B-Instruct": {
+      "hf_revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "hf_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  },
+  "data": {
+    "osha_questions_sha256": "c8de4c2755c9b4e87cce809c5d62f11c00dbfab9d0e83bebab8268f882fdc3bb",
+    "osha_docs_fingerprint": "87619bec05bdadb7fc49b512112df0876b246007aefc1f075d45ed8542e03a86",
+    "beir": {
+      "dataset": "scifact",
+      "zip_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+      "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip"
+    }
+  },
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.1",
+    "sentence-transformers": "6.3.0",
+    "numpy": "2.5.5",
+    "rank-bm25": "0.2.2",
+    "scipy": "1.18.1"
+  },
+  "environment": {
+    "git_sha": "96ffcfcaf585bb9fd0116b23c9262d22417364cf",
+    "git_dirty": false,
+    "python": "3.13.5",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "torch": "2.15.0+cpu",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 8,
+    "torch_threads": 4
+  },
+  "outputs": {
+    "beir.json": "f4bd43a48585747ac0e495ff572a845a461c84d5f4011d5d0f175e170a0f8938",
+    "chunking.json": "8c236076ef1d3e5cc100a9ff5523fca2a9d5c1b85b0f0c28e0e45a5355821b8b",
+    "generation.json": "f11e04dfd27b2bfeaed153fc44dc9498b4addb4b9ab3b50a9a83817314c41b70",
+    "headline.md": "f1f94ec47f0dcd58b050fc903565106dba5efdb9b4bdab26d0e1a29d49994142",
+    "osha_retrieval.json": "eff37cd5c763d67f0cbb80acf81ed4f255ac396ebdfa743512018701475efcb0",
+    "selective.json": "763d3edf2d8e08349f2bb283c44394b4c7f223a89622dcee732f8d62040c5853",
+    "tables.md": "a735fb9d0b3bd84e110ff266e26c0c482f8e305a437887f13ab79eebca0280ed"
+  }
+}
