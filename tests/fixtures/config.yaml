@@ -1,0 +1,9 @@
+# Fixture config used by tests and CI: offline embedder, no LLM, no NLI model.
+docs_dir: tests/fixtures/docs
+index_dir: .grk_index_fixture
+embedder: hash
+generator: extractive
+reranker: ""
+verify: false
+calibration: ""
+min_confidence: 0.3  # hash embeddings give low cosines; real models use the calibrated threshold

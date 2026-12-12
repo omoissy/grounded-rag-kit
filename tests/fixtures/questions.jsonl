@@ -1,0 +1,6 @@
+{"id":"fx-dry","question":"How long can the pump run dry?","answerable":true,"key_facts":[["10 seconds"]],"sources":["pump-sop.md"]}
+{"id":"fx-pressure","question":"What discharge pressure should the pump reach after start?","answerable":true,"key_facts":[["4.5 bar"]],"sources":["pump-sop.md"]}
+{"id":"fx-relief","question":"How often are the steam header relief valves tested?","answerable":true,"key_facts":[["6 months"]],"sources":["valve-notes.txt"]}
+{"id":"fx-tag","question":"Who may operate a tagged valve?","answerable":true,"key_facts":[["person named on the tag"]],"sources":["valve-notes.txt"]}
+{"id":"fx-un-ph","question":"What is the boiler feedwater pH target?","answerable":false,"key_facts":[],"sources":[]}
+{"id":"fx-un-forklift","question":"What speed limit applies to forklifts in the yard?","answerable":false,"key_facts":[],"sources":[]}
