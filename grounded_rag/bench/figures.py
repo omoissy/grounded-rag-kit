@@ -21,8 +21,8 @@ def _bar_ci(ax, labels, stats, title, color="#2563eb"):
     ax.barh(labels, means, xerr=err, color=color, alpha=0.85, capsize=3)
     ax.invert_yaxis()
     ax.set_title(title)
-    for i, m in enumerate(means):
-        ax.text(m + 0.01, i, f"{m:.3f}", va="center", fontsize=8)
+    for i, (m, s) in enumerate(zip(means, stats, strict=True)):
+        ax.text(s["ci_high"] + 0.01, i, f"{m:.3f}", va="center", fontsize=8)
 
 
 def retrieval_ablation(beir: dict, osha: dict, out: Path) -> Path:
@@ -43,7 +43,7 @@ def retrieval_ablation(beir: dict, osha: dict, out: Path) -> Path:
         color="#059669",
     )
     for ax in axes:
-        ax.set_xlim(0, 1.05)
+        ax.set_xlim(0, 1.15)
     fig.tight_layout()
     p = out / "retrieval_ablation.png"
     fig.savefig(p)

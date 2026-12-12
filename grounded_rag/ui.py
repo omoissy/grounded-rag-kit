@@ -10,7 +10,7 @@ from grounded_rag.config import Config
 from grounded_rag.pipeline import RAG, Answer
 
 EXAMPLES = [
-    "At what concentration is hydrogen sulfide immediately dangerous to life and health?",
+    "What are the initial symptoms of carbon monoxide poisoning?",
     "Who is allowed to remove a lockout/tagout device?",
     "In what order should the atmosphere of a permit space be tested?",
     "What is the OSHA permissible exposure limit for benzene?",

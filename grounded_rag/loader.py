@@ -10,7 +10,8 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-IGNORED_FILES = {"SOURCES.md", "README.md"}
+# Project notes that live next to the sample corpus in docs/ are not corpus documents.
+IGNORED_FILES = {"SOURCES.md", "README.md", "REPORT.md", "ISSUES.md"}
 
 
 @dataclass

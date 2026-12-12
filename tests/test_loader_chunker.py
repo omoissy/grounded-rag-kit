@@ -22,6 +22,8 @@ def test_text_paragraph_locators():
 
 def test_ignores_sources_file_and_unknown_types(tmp_path):
     (tmp_path / "SOURCES.md").write_text("# Sources\nhttps://example.com")
+    (tmp_path / "REPORT.md").write_text("# Report\nnot a corpus document")
+    (tmp_path / "ISSUES.md").write_text("# Issues\nnot a corpus document")
     (tmp_path / "data.csv").write_text("a,b")
     (tmp_path / "note.txt").write_text("hello world")
     assert [s.source for s in load_dir(tmp_path)] == ["note.txt"]
