@@ -5,10 +5,12 @@ Run: grk serve  (or: uvicorn grounded_rag.api:app --host 0.0.0.0 --port 8000)
 
 from __future__ import annotations
 
+import os
 import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
 from grounded_rag import __version__
@@ -71,6 +73,12 @@ class Health(BaseModel):
     reranker: str
 
 
+def cors_origins() -> list[str]:
+    """Browser origins allowed to call the API. Env GRK_CORS_ORIGINS: comma-separated; default is the demo page."""
+    raw = os.environ.get("GRK_CORS_ORIGINS", "https://omoissy.github.io")
+    return [o.strip() for o in raw.split(",") if o.strip()]
+
+
 def create_app(cfg: Config | None = None, rag: RAG | None = None) -> FastAPI:
     state: dict = {}
 
@@ -83,6 +91,12 @@ def create_app(cfg: Config | None = None, rag: RAG | None = None) -> FastAPI:
         yield
 
     app = FastAPI(title="grounded-rag-kit", version=__version__, lifespan=lifespan)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=cors_origins(),
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "X-Request-ID"],
+    )
 
     @app.middleware("http")
     async def access_log(request: Request, call_next):
