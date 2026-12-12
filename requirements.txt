@@ -1,4 +1,4 @@
-# For Hugging Face Spaces (CPU). Locally, prefer: pip install -e ".[app]"
+# CPU-only install for hosts that read requirements.txt. Locally, prefer: pip install -e ".[app]"
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch
 numpy>=1.26

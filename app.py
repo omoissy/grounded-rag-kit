@@ -1,4 +1,4 @@
-"""Entry point for local runs and Hugging Face Spaces: python app.py"""
+"""Entry point for the local Gradio demo: python app.py"""
 
 from grounded_rag.ui import build_ui
 

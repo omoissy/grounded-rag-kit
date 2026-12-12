@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Static demo page in `site/` (recorded real outputs, citation cards, abstain state) with a Pages deploy workflow.
+- `scripts/export_demo.py` and `make demo-site` to re-record the demo data.
+- Optional live mode for the page; the API now sends CORS headers (`GRK_CORS_ORIGINS`, default the Pages origin).
+- `notebooks/quickstart.ipynb` for Colab's free CPU runtime.
+- Removed the Hugging Face Space packaging (`space/`).
+
 ## v0.1.0 (2026-12-12)
 
 First release.

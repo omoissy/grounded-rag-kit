@@ -4,7 +4,12 @@ Cited answers from your own documents, on free open models, that say "not enough
 
 ![Demo](assets/demo.gif)
 
-**Try it:** Hugging Face Space (coming soon). Run it locally with `python app.py`.
+**Try it:** [live demo page](https://omoissy.github.io/grounded-rag-kit/) (runs in your phone's browser, no install) or
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/omoissy/grounded-rag-kit/blob/main/notebooks/quickstart.ipynb)
+on Colab's free CPU. Locally: `python app.py`.
+
+The demo page replays recorded outputs of the real pipeline (see [The demo page](#the-demo-page)); it does not run a
+model in your browser.
 
 [![CI](https://github.com/omoissy/grounded-rag-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/omoissy/grounded-rag-kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -109,6 +114,26 @@ make test     # unit tests, offline
 
 CI runs the unit tests and a tiny fixture eval with a hash embedder and the extractive generator. Those fixture
 numbers only check that the pipeline runs; they are not model results.
+
+## The demo page
+
+`site/` is a static page (plain HTML, CSS and JS, about 26 KB plus the demo GIF, no build step) published to
+GitHub Pages at https://omoissy.github.io/grounded-rag-kit/. It shows 12 fixed questions: 8 that the six OSHA fact
+sheets answer and 4 that they do not. Their answers, citations, confidence scores and latencies are the recorded
+output of the default pipeline in `site/demo.json`, written by `scripts/export_demo.py` (`make demo-site`). The
+questions were fixed in code before the run, so the page includes a false abstain on an answerable question. The
+four headline numbers come from `reports/eval.json`.
+
+To re-record it: `pip install -e ".[dev]" && make demo-site`.
+
+**Optional live mode.** Run `grk serve` somewhere reachable over HTTPS and set `API_URL` in `site/config.js`.
+The page then shows an "Ask your own question" box that posts to `${API_URL}/ask` and falls back to the recorded
+demo if the server is slow or down. The API allows browser calls from `https://omoissy.github.io` by default;
+set `GRK_CORS_ORIGINS` (comma-separated) to change that. It is off by default because a free static host cannot
+run the models.
+
+**Deploying your fork.** In the repository settings go to Pages and set Source to "GitHub Actions". The workflow in
+`.github/workflows/pages.yml` then publishes `site/` on every push to `main` that touches it, or on demand.
 
 ## Roadmap
 
