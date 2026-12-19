@@ -58,6 +58,43 @@ Models: Qwen/Qwen2.5-0.5B-Instruct, BAAI/bge-small-en-v1.5, cross-encoder/ms-mar
 MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli. Hardware: Intel Xeon CPU, 8 vCPU, CPU only.
 Details, ablations, calibration and error analysis: [docs/REPORT.md](docs/REPORT.md).
 
+### Financial table benchmark (6-arm head-to-head on `t2-ragbench`)
+
+Stratified slice of [G4KMU/t2-ragbench](https://huggingface.co/datasets/G4KMU/t2-ragbench) (CC-BY-4.0, balanced across
+FinQA, ConvFinQA, and TAT-DQA: 150 financial filings, 1,290 chunks / 562 tree leaves, 90 answerable + 15 unanswerable
+questions, seed 42, `make bench-tables`). All 6 arms run locally on CPU with free open models only.
+
+| Retrieval arm | Recall@1 [95% CI] | Recall@5 [95% CI] | MRR@5 | Table-Intact@5 [95% CI] | p50 latency |
+|---|---|---|---|---|---|
+| bm25 | 0.967 [0.922, 1.000] | 1.000 [1.000, 1.000] | 0.981 | 0.378 [0.278, 0.478] | 3.7 ms |
+| dense (`bge-small`) | 0.922 [0.867, 0.978] | 0.989 [0.966, 1.000] | 0.956 | 0.422 [0.322, 0.533] | 117.1 ms |
+| hybrid (RRF) | 0.967 [0.922, 1.000] | 1.000 [1.000, 1.000] | 0.981 | 0.422 [0.322, 0.533] | 121.7 ms |
+| hybrid_rerank (`MiniLM`) | 0.956 [0.911, 0.989] | 1.000 [1.000, 1.000] | 0.974 | 0.389 [0.289, 0.500] | 495.3 ms |
+| late_interaction (MaxSim) | 0.944 [0.889, 0.989] | 0.989 [0.966, 1.000] | 0.963 | 0.444 [0.344, 0.556] | 146.9 ms |
+| **vectorless_tree** | **0.989 [0.967, 1.000]** | **1.000 [1.000, 1.000]** | **0.994** | **1.000 [1.000, 1.000]** | **3.4 ms** |
+
+End-to-end grounded generation + NLI + numeric verification + abstention (`Qwen/Qwen2.5-0.5B-Instruct` +
+`MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`, 30 answerable + 15 unanswerable questions):
+
+| Arm | NLI groundedness | Numeric grounding | Numeric acc (answered / all 30) | Abstain P / R | p50 latency |
+|---|---|---|---|---|---|
+| dense | 78.6% | 82.5% | 42.9% (21/30) / 30.0% | 60.9% / 93.3% | 4.88 s |
+| hybrid_rerank | 68.8% | 83.4% | 33.3% (24/30) / 26.7% | 64.7% / 73.3% | 5.35 s |
+| vectorless_tree | **89.5%** | 79.5% | 36.8% (19/30) / 23.3% | 54.2% / 86.7% | 5.57 s |
+
+**Key findings (honest paired tests, 1,000 bootstrap resamples / 5,000 permutations, Holm-Bonferroni adjusted):**
+- **Chunking breaks financial tables:** Every chunked arm splits 55% to 62% of required tables across chunk boundaries
+  (Table-Intact@5: 0.378–0.444). `vectorless_tree` preserves 100% of tables intact (+0.556 to +0.622 vs. every chunked
+  arm; 50–56 wins, 0 losses; permutation Holm p = 0.0016, McNemar Holm p < 0.0001) at 3.4 ms median latency with zero
+  embeddings.
+- **Document-level recall is near ceiling:** Because filings carry company/year metadata, Recall@5 is 0.989–1.000
+  across all arms; `vectorless_tree` leads Recall@1 by +0.067 [+0.011, +0.133] over `dense` (7W/82T/1L, raw McNemar
+  p = 0.070, Holm p = 0.562 — directional but not Holm-significant at n = 90).
+- **Small-LLM math & calibration bottleneck:** Intact tables raise NLI groundedness to 89.5% (+10.9 pts over `dense`,
+  +20.7 pts over `hybrid_rerank`), yet a 0.5B CPU model still misses multi-step table arithmetic (23%–30% overall
+  numeric accuracy) and the OSHA-calibrated guardrail over-abstains on longer intact tables (11/30 false abstains on
+  `vectorless_tree`). Full artifacts: `results/t2_ragbench/`, manifest: `benchmarks/t2_ragbench/manifest.json`.
+
 ## How it works
 
 ```mermaid
@@ -107,7 +144,8 @@ The API returns typed responses with a trace of the retrieve, generate and verif
 
 ```bash
 pip install -e ".[dev]"
-make bench    # ablations, CIs, calibration, figures -> reports/bench/, docs/figures/
+make bench         # ablations, CIs, calibration, figures -> reports/bench/, docs/figures/
+make bench-tables  # 6-arm financial table RAG benchmark on G4KMU/t2-ragbench -> results/t2_ragbench/
 make eval     # default pipeline on the OSHA test split -> reports/eval.{json,md}
 make test     # unit tests, offline
 ```
@@ -147,4 +185,4 @@ See [docs/ISSUES.md](docs/ISSUES.md) for good first issues and [CONTRIBUTING.md]
 
 ## License
 
-MIT. Sample OSHA documents are works of the U.S. federal government (see `docs/SOURCES.md`).
+MIT. Sample OSHA documents are works of the U.S. federal government (see `docs/SOURCES.md`). Financial table benchmark data is from [G4KMU/t2-ragbench](https://huggingface.co/datasets/G4KMU/t2-ragbench) (CC-BY-4.0).

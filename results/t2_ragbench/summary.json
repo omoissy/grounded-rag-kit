@@ -1,0 +1,742 @@
+{
+  "generated_utc": "2026-12-19T01:26:26+00:00",
+  "git_sha": "5a9c0ffd00d0f837f412b834b73eae801678610d",
+  "hardware": "x86_64 CPU only",
+  "dataset": {
+    "id": "G4KMU/t2-ragbench",
+    "license": "CC-BY-4.0",
+    "seed": 42,
+    "slice_hash": "007cc2fc7aa6b2ee",
+    "n_corpus_docs": 150,
+    "n_chunks": 1290,
+    "n_tree_leaves": 562,
+    "n_answerable_questions": 90,
+    "n_unanswerable_questions": 15
+  },
+  "models": {
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "late_interaction": "maxsim:BAAI/bge-small-en-v1.5",
+    "vectorless_tree": "PageIndex-style hierarchical document/section/table tree (zero embeddings)",
+    "generator": "Qwen/Qwen2.5-0.5B-Instruct",
+    "nli_verifier": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+  },
+  "retrieval": {
+    "bm25": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9667,
+        "ci_low": 0.9222,
+        "ci_high": 1.0
+      },
+      "recall_at_3": {
+        "mean": 0.9889,
+        "ci_low": 0.9667,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.9806,
+        "ci_low": 0.9556,
+        "ci_high": 1.0
+      },
+      "table_intact_at_1": {
+        "mean": 0.2333,
+        "ci_low": 0.1444,
+        "ci_high": 0.3222
+      },
+      "table_intact_at_5": {
+        "mean": 0.3778,
+        "ci_low": 0.2778,
+        "ci_high": 0.4778
+      },
+      "latency_p50_ms": 3.71,
+      "latency_p95_ms": 6.2,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9,
+            "ci_low": 0.8,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9417,
+            "ci_low": 0.8748,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.5667,
+            "ci_low": 0.3667,
+            "ci_high": 0.7333
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.1333,
+            "ci_low": 0.0333,
+            "ci_high": 0.2667
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.4333,
+            "ci_low": 0.2667,
+            "ci_high": 0.6
+          }
+        }
+      }
+    },
+    "dense": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9222,
+        "ci_low": 0.8667,
+        "ci_high": 0.9778
+      },
+      "recall_at_3": {
+        "mean": 0.9889,
+        "ci_low": 0.9664,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 0.9889,
+        "ci_low": 0.9664,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.9556,
+        "ci_low": 0.9221,
+        "ci_high": 0.9833
+      },
+      "table_intact_at_1": {
+        "mean": 0.2,
+        "ci_low": 0.1222,
+        "ci_high": 0.2889
+      },
+      "table_intact_at_5": {
+        "mean": 0.4222,
+        "ci_low": 0.3222,
+        "ci_high": 0.5333
+      },
+      "latency_p50_ms": 117.1,
+      "latency_p95_ms": 126.83,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.8667,
+            "ci_low": 0.7333,
+            "ci_high": 0.9667
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9333,
+            "ci_low": 0.8667,
+            "ci_high": 0.9833
+          },
+          "table_intact_at_5": {
+            "mean": 0.6,
+            "ci_low": 0.4,
+            "ci_high": 0.7667
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9333,
+            "ci_low": 0.8333,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9167,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.1333,
+            "ci_low": 0.0333,
+            "ci_high": 0.2667
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.5333,
+            "ci_low": 0.3667,
+            "ci_high": 0.7
+          }
+        }
+      }
+    },
+    "hybrid": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9667,
+        "ci_low": 0.9222,
+        "ci_high": 1.0
+      },
+      "recall_at_3": {
+        "mean": 0.9889,
+        "ci_low": 0.9664,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.9806,
+        "ci_low": 0.9556,
+        "ci_high": 1.0
+      },
+      "table_intact_at_1": {
+        "mean": 0.2667,
+        "ci_low": 0.1778,
+        "ci_high": 0.3667
+      },
+      "table_intact_at_5": {
+        "mean": 0.4222,
+        "ci_low": 0.3222,
+        "ci_high": 0.5333
+      },
+      "latency_p50_ms": 121.72,
+      "latency_p95_ms": 130.0,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9833,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.6333,
+            "ci_low": 0.4333,
+            "ci_high": 0.8
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9833,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.1667,
+            "ci_low": 0.0333,
+            "ci_high": 0.3
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.975,
+            "ci_low": 0.925,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.4667,
+            "ci_low": 0.3,
+            "ci_high": 0.6333
+          }
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9556,
+        "ci_low": 0.9111,
+        "ci_high": 0.9892
+      },
+      "recall_at_3": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.9741,
+        "ci_low": 0.9463,
+        "ci_high": 0.9946
+      },
+      "table_intact_at_1": {
+        "mean": 0.1889,
+        "ci_low": 0.1111,
+        "ci_high": 0.2778
+      },
+      "table_intact_at_5": {
+        "mean": 0.3889,
+        "ci_low": 0.2889,
+        "ci_high": 0.5
+      },
+      "latency_p50_ms": 495.31,
+      "latency_p95_ms": 595.8,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9333,
+            "ci_low": 0.8333,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9167,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.5667,
+            "ci_low": 0.3667,
+            "ci_high": 0.7333
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9333,
+            "ci_low": 0.8333,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9556,
+            "ci_low": 0.8889,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.1333,
+            "ci_low": 0.0333,
+            "ci_high": 0.2667
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.4667,
+            "ci_low": 0.3,
+            "ci_high": 0.6333
+          }
+        }
+      }
+    },
+    "late_interaction": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9444,
+        "ci_low": 0.8889,
+        "ci_high": 0.9889
+      },
+      "recall_at_3": {
+        "mean": 0.9889,
+        "ci_low": 0.9664,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 0.9889,
+        "ci_low": 0.9664,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.963,
+        "ci_low": 0.9278,
+        "ci_high": 0.9926
+      },
+      "table_intact_at_1": {
+        "mean": 0.2889,
+        "ci_low": 0.2,
+        "ci_high": 0.3889
+      },
+      "table_intact_at_5": {
+        "mean": 0.4444,
+        "ci_low": 0.3444,
+        "ci_high": 0.5556
+      },
+      "latency_p50_ms": 146.85,
+      "latency_p95_ms": 217.97,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9333,
+            "ci_low": 0.8333,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9611,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.6667,
+            "ci_low": 0.4667,
+            "ci_high": 0.8333
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9333,
+            "ci_low": 0.8333,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9611,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.1667,
+            "ci_low": 0.0333,
+            "ci_high": 0.3
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.5,
+            "ci_low": 0.3333,
+            "ci_high": 0.6667
+          }
+        }
+      }
+    },
+    "vectorless_tree": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9889,
+        "ci_low": 0.9667,
+        "ci_high": 1.0
+      },
+      "recall_at_3": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.9944,
+        "ci_low": 0.9833,
+        "ci_high": 1.0
+      },
+      "table_intact_at_1": {
+        "mean": 0.9667,
+        "ci_low": 0.9222,
+        "ci_high": 1.0
+      },
+      "table_intact_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "latency_p50_ms": 3.4,
+      "latency_p95_ms": 5.12,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9833,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        }
+      }
+    }
+  },
+  "generation_verification": {
+    "dense": {
+      "n_answerable": 30,
+      "n_unanswerable": 15,
+      "n_answered": 21,
+      "numeric_accuracy_all": {
+        "mean": 0.3,
+        "ci_low": 0.1333,
+        "ci_high": 0.4667
+      },
+      "numeric_accuracy_when_answered": 0.4286,
+      "numeric_grounding_when_answered": 0.825,
+      "nli_groundedness_when_answered": 0.7857,
+      "citation_precision_when_answered": 0.8571,
+      "citation_recall_when_answered": 0.6429,
+      "abstention": {
+        "abstain_precision": 0.6087,
+        "abstain_recall": 0.9333,
+        "abstain_f1": 0.7368,
+        "false_abstain_rate": 0.3,
+        "tp_abstain": 14,
+        "fp_abstain": 9,
+        "fn_abstain": 1,
+        "tn_answered": 21
+      },
+      "latency_p50_s": 4.88
+    },
+    "hybrid_rerank": {
+      "n_answerable": 30,
+      "n_unanswerable": 15,
+      "n_answered": 24,
+      "numeric_accuracy_all": {
+        "mean": 0.2667,
+        "ci_low": 0.1,
+        "ci_high": 0.4333
+      },
+      "numeric_accuracy_when_answered": 0.3333,
+      "numeric_grounding_when_answered": 0.8343,
+      "nli_groundedness_when_answered": 0.6875,
+      "citation_precision_when_answered": 0.8333,
+      "citation_recall_when_answered": 0.6042,
+      "abstention": {
+        "abstain_precision": 0.6471,
+        "abstain_recall": 0.7333,
+        "abstain_f1": 0.6875,
+        "false_abstain_rate": 0.2,
+        "tp_abstain": 11,
+        "fp_abstain": 6,
+        "fn_abstain": 4,
+        "tn_answered": 24
+      },
+      "latency_p50_s": 5.35
+    },
+    "vectorless_tree": {
+      "n_answerable": 30,
+      "n_unanswerable": 15,
+      "n_answered": 19,
+      "numeric_accuracy_all": {
+        "mean": 0.2333,
+        "ci_low": 0.1,
+        "ci_high": 0.4
+      },
+      "numeric_accuracy_when_answered": 0.3684,
+      "numeric_grounding_when_answered": 0.7949,
+      "nli_groundedness_when_answered": 0.8947,
+      "citation_precision_when_answered": 0.6842,
+      "citation_recall_when_answered": 0.5526,
+      "abstention": {
+        "abstain_precision": 0.5417,
+        "abstain_recall": 0.8667,
+        "abstain_f1": 0.6667,
+        "false_abstain_rate": 0.3667,
+        "tp_abstain": 13,
+        "fp_abstain": 11,
+        "fn_abstain": 2,
+        "tn_answered": 19
+      },
+      "latency_p50_s": 5.57
+    }
+  }
+}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>grounded-rag-kit: cited answers that know when to say "not enough evidence"</title>
-<meta name="description" content="Recorded outputs of an open-source RAG pipeline on free CPU models: cited answers, NLI checks and calibrated abstention.">
+<title>grounded-rag-kit: cited answers &amp; 6-arm financial table RAG benchmark</title>
+<meta name="description" content="Recorded outputs of an open-source RAG pipeline on free CPU models: cited answers, NLI checks, calibrated abstention, and a 6-arm financial table benchmark on t2-ragbench.">
 <meta name="theme-color" content="#0b5fff">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
@@ -13,54 +13,128 @@
 <header class="hero">
   <p class="eyebrow">open source · free models · CPU only</p>
   <h1>grounded-rag-kit</h1>
-  <p class="lead">Answers you can check. Every answer cites the file and page, and weak evidence is withheld and sent to a human.</p>
+  <p class="lead">Answers you can check. Every answer cites the file and page, weak evidence is withheld for review, and six retrieval arms are benchmarked head-to-head on financial tables.</p>
   <div class="links">
     <a class="btn primary" href="https://github.com/omoissy/grounded-rag-kit">GitHub repo</a>
     <a class="btn" href="https://colab.research.google.com/github/omoissy/grounded-rag-kit/blob/main/notebooks/quickstart.ipynb">Open in Colab</a>
   </div>
+  <nav class="tabs" role="tablist" aria-label="Demo views">
+    <button id="tab-osha" class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-osha">OSHA Pipeline Replay</button>
+    <button id="tab-t2" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-t2">Financial Tables (6-Arm)</button>
+  </nav>
 </header>
 
 <main>
-  <section aria-labelledby="try">
-    <h2 id="try">Tap a question</h2>
-    <p class="note">These are real outputs recorded from the default pipeline on six public OSHA fact sheets. Nothing is typed by hand. Green dot: answered. Red dot: withheld for review.</p>
-    <div id="chips" class="chips" role="list"></div>
-    <article id="result" class="result" aria-live="polite" hidden></article>
-  </section>
+  <div id="panel-osha" role="tabpanel" aria-labelledby="tab-osha">
+    <section aria-labelledby="try">
+      <h2 id="try">Tap a question</h2>
+      <p class="note">These are real outputs recorded from the default pipeline on six public OSHA fact sheets. Nothing is typed by hand. Green dot: answered. Red dot: withheld for review.</p>
+      <div id="chips" class="chips" role="list"></div>
+      <article id="result" class="result" aria-live="polite" hidden></article>
+    </section>
 
-  <section id="live" aria-labelledby="livetitle" hidden>
-    <h2 id="livetitle">Ask your own question</h2>
-    <form id="liveform" class="liveform">
-      <label for="liveq" class="sr">Question</label>
-      <input id="liveq" type="text" maxlength="500" placeholder="Ask about the documents…" autocomplete="off" required>
-      <button class="btn primary" type="submit">Ask</button>
-    </form>
-  </section>
+    <section id="live" aria-labelledby="livetitle" hidden>
+      <h2 id="livetitle">Ask your own question</h2>
+      <form id="liveform" class="liveform">
+        <label for="liveq" class="sr">Question</label>
+        <input id="liveq" type="text" maxlength="500" placeholder="Ask about the documents…" autocomplete="off" required>
+        <button class="btn primary" type="submit">Ask</button>
+      </form>
+    </section>
 
-  <section aria-labelledby="how">
-    <h2 id="how">How it works</h2>
-    <ol class="steps">
-      <li><b>Hybrid retrieval</b><span>BM25 and bge-small vectors, fused by rank.</span></li>
-      <li><b>Rerank</b><span>A cross-encoder re-scores the top candidates.</span></li>
-      <li><b>NLI check</b><span>Each claim is checked against its cited text.</span></li>
-      <li><b>Calibrated abstain</b><span>Below the threshold, the answer is withheld.</span></li>
-    </ol>
-  </section>
+    <section aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <ol class="steps">
+        <li><b>Hybrid retrieval</b><span>BM25 and bge-small vectors, fused by rank.</span></li>
+        <li><b>Rerank</b><span>A cross-encoder re-scores the top candidates.</span></li>
+        <li><b>NLI check</b><span>Each claim is checked against its cited text.</span></li>
+        <li><b>Calibrated abstain</b><span>Below the threshold, the answer is withheld.</span></li>
+      </ol>
+    </section>
 
-  <section aria-labelledby="nums">
-    <h2 id="nums">Measured results</h2>
-    <div id="metrics" class="metrics"></div>
-    <p id="meta" class="note"></p>
-  </section>
+    <section aria-labelledby="nums">
+      <h2 id="nums">Measured results</h2>
+      <div id="metrics" class="metrics"></div>
+      <p id="meta" class="note"></p>
+    </section>
 
-  <section class="demo-gif" aria-labelledby="gif">
-    <h2 id="gif">The local app</h2>
-    <img src="demo.gif" alt="Screen recording of the Gradio app answering a question and flagging another for human review" loading="lazy" width="880" height="720">
-  </section>
+    <section class="demo-gif" aria-labelledby="gif">
+      <h2 id="gif">The local app</h2>
+      <img src="demo.gif" alt="Screen recording of the Gradio app answering a question and flagging another for human review" loading="lazy" width="880" height="720">
+    </section>
+  </div>
+
+  <div id="panel-t2" role="tabpanel" aria-labelledby="tab-t2" hidden>
+    <section aria-labelledby="t2-head">
+      <h2 id="t2-head">Financial Tables: 6-Arm Head-to-Head Benchmark</h2>
+      <p id="t2-lead" class="note">Stratified benchmark on G4KMU/t2-ragbench (FinQA, ConvFinQA, TAT-DQA; CC-BY-4.0) using free open CPU models only. Compares BM25, Dense, Hybrid, Hybrid+Rerank, ColBERT-style Late Interaction (MaxSim), and PageIndex-style Vectorless Tree retrieval.</p>
+      <div id="t2-kpis" class="metrics"></div>
+    </section>
+
+    <section aria-labelledby="t2-chart-title">
+      <div class="section-row">
+        <h2 id="t2-chart-title">Retrieval comparison (95% bootstrap CIs)</h2>
+        <div id="t2-metric-pills" class="pills" role="group" aria-label="Select retrieval metric"></div>
+      </div>
+      <div id="t2-bars" class="bar-chart"></div>
+      <div class="table-wrap">
+        <table id="t2-table" class="bench-table">
+          <thead>
+            <tr>
+              <th>Arm</th>
+              <th>R@1</th>
+              <th>R@5</th>
+              <th>MRR@5</th>
+              <th>Table-Intact@5</th>
+              <th>p50 (ms)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="t2-gen-title">
+      <h2 id="t2-gen-title">Grounded generation, NLI &amp; abstention</h2>
+      <p class="note">Real Qwen2.5-0.5B-Instruct + DeBERTa-v3 NLI + numeric verification across 30 answerable and 15 unanswerable financial table questions.</p>
+      <div id="t2-gen-cards" class="gen-grid"></div>
+    </section>
+
+    <section aria-labelledby="t2-sig-title">
+      <div class="section-row">
+        <h2 id="t2-sig-title">Paired significance matrix</h2>
+        <div id="t2-sig-pills" class="pills" role="group" aria-label="Select significance metric"></div>
+      </div>
+      <p class="note">Paired sign-flip permutation (5,000 resamples) and exact/chi-squared McNemar tests with Holm-Bonferroni correction.</p>
+      <div class="table-wrap">
+        <table id="t2-sig-table" class="bench-table">
+          <thead>
+            <tr>
+              <th>Comparison</th>
+              <th>Diff [95% CI]</th>
+              <th>W/T/L</th>
+              <th>p (perm)</th>
+              <th>p (Holm)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="t2-insp-title">
+      <h2 id="t2-insp-title">Question-by-question arm inspector</h2>
+      <p class="note">Pick a real FinQA, ConvFinQA, TAT-DQA, or unanswerable question to inspect what dense chunking retrieved (often a broken table) vs. hybrid+rerank and vectorless tree retrieval.</p>
+      <div id="t2-q-chips" class="chips" role="list"></div>
+      <article id="t2-q-detail" class="result" aria-live="polite" hidden></article>
+    </section>
+
+    <p id="t2-meta" class="note"></p>
+  </div>
 </main>
 
 <footer>
-  <p>MIT licensed. Sample documents are public-domain U.S. government works. <a href="https://github.com/omoissy/grounded-rag-kit/blob/main/docs/REPORT.md">Read the tech report</a>.</p>
+  <p>MIT licensed. Sample OSHA documents are public-domain U.S. government works; financial benchmark slice from <a href="https://huggingface.co/datasets/G4KMU/t2-ragbench">G4KMU/t2-ragbench</a> (CC-BY-4.0). <a href="https://github.com/omoissy/grounded-rag-kit/blob/main/docs/REPORT.md">Read the tech report</a>.</p>
 </footer>
 <script src="config.js"></script>
 <script src="app.js"></script>

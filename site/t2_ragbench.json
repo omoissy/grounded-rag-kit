@@ -1,0 +1,1946 @@
+{
+  "generated_utc": "2026-12-19T01:26:26+00:00",
+  "dataset": {
+    "id": "G4KMU/t2-ragbench",
+    "license": "CC-BY-4.0",
+    "seed": 42,
+    "slice_hash": "007cc2fc7aa6b2ee",
+    "n_corpus_docs": 150,
+    "n_chunks": 1290,
+    "n_tree_leaves": 562,
+    "n_answerable_questions": 90,
+    "n_unanswerable_questions": 15
+  },
+  "models": {
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "late_interaction": "maxsim:BAAI/bge-small-en-v1.5",
+    "vectorless_tree": "PageIndex-style hierarchical document/section/table tree (zero embeddings)",
+    "generator": "Qwen/Qwen2.5-0.5B-Instruct",
+    "nli_verifier": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+  },
+  "retrieval": {
+    "bm25": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9667,
+        "ci_low": 0.9222,
+        "ci_high": 1.0
+      },
+      "recall_at_3": {
+        "mean": 0.9889,
+        "ci_low": 0.9667,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.9806,
+        "ci_low": 0.9556,
+        "ci_high": 1.0
+      },
+      "table_intact_at_1": {
+        "mean": 0.2333,
+        "ci_low": 0.1444,
+        "ci_high": 0.3222
+      },
+      "table_intact_at_5": {
+        "mean": 0.3778,
+        "ci_low": 0.2778,
+        "ci_high": 0.4778
+      },
+      "latency_p50_ms": 3.71,
+      "latency_p95_ms": 6.2,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9,
+            "ci_low": 0.8,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9417,
+            "ci_low": 0.8748,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.5667,
+            "ci_low": 0.3667,
+            "ci_high": 0.7333
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.1333,
+            "ci_low": 0.0333,
+            "ci_high": 0.2667
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.4333,
+            "ci_low": 0.2667,
+            "ci_high": 0.6
+          }
+        }
+      }
+    },
+    "dense": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9222,
+        "ci_low": 0.8667,
+        "ci_high": 0.9778
+      },
+      "recall_at_3": {
+        "mean": 0.9889,
+        "ci_low": 0.9664,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 0.9889,
+        "ci_low": 0.9664,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.9556,
+        "ci_low": 0.9221,
+        "ci_high": 0.9833
+      },
+      "table_intact_at_1": {
+        "mean": 0.2,
+        "ci_low": 0.1222,
+        "ci_high": 0.2889
+      },
+      "table_intact_at_5": {
+        "mean": 0.4222,
+        "ci_low": 0.3222,
+        "ci_high": 0.5333
+      },
+      "latency_p50_ms": 117.1,
+      "latency_p95_ms": 126.83,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.8667,
+            "ci_low": 0.7333,
+            "ci_high": 0.9667
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9333,
+            "ci_low": 0.8667,
+            "ci_high": 0.9833
+          },
+          "table_intact_at_5": {
+            "mean": 0.6,
+            "ci_low": 0.4,
+            "ci_high": 0.7667
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9333,
+            "ci_low": 0.8333,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9167,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.1333,
+            "ci_low": 0.0333,
+            "ci_high": 0.2667
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.5333,
+            "ci_low": 0.3667,
+            "ci_high": 0.7
+          }
+        }
+      }
+    },
+    "hybrid": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9667,
+        "ci_low": 0.9222,
+        "ci_high": 1.0
+      },
+      "recall_at_3": {
+        "mean": 0.9889,
+        "ci_low": 0.9664,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.9806,
+        "ci_low": 0.9556,
+        "ci_high": 1.0
+      },
+      "table_intact_at_1": {
+        "mean": 0.2667,
+        "ci_low": 0.1778,
+        "ci_high": 0.3667
+      },
+      "table_intact_at_5": {
+        "mean": 0.4222,
+        "ci_low": 0.3222,
+        "ci_high": 0.5333
+      },
+      "latency_p50_ms": 121.72,
+      "latency_p95_ms": 130.0,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9833,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.6333,
+            "ci_low": 0.4333,
+            "ci_high": 0.8
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9833,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.1667,
+            "ci_low": 0.0333,
+            "ci_high": 0.3
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.975,
+            "ci_low": 0.925,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.4667,
+            "ci_low": 0.3,
+            "ci_high": 0.6333
+          }
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9556,
+        "ci_low": 0.9111,
+        "ci_high": 0.9892
+      },
+      "recall_at_3": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.9741,
+        "ci_low": 0.9463,
+        "ci_high": 0.9946
+      },
+      "table_intact_at_1": {
+        "mean": 0.1889,
+        "ci_low": 0.1111,
+        "ci_high": 0.2778
+      },
+      "table_intact_at_5": {
+        "mean": 0.3889,
+        "ci_low": 0.2889,
+        "ci_high": 0.5
+      },
+      "latency_p50_ms": 495.31,
+      "latency_p95_ms": 595.8,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9333,
+            "ci_low": 0.8333,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9167,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.5667,
+            "ci_low": 0.3667,
+            "ci_high": 0.7333
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9333,
+            "ci_low": 0.8333,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9556,
+            "ci_low": 0.8889,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.1333,
+            "ci_low": 0.0333,
+            "ci_high": 0.2667
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.4667,
+            "ci_low": 0.3,
+            "ci_high": 0.6333
+          }
+        }
+      }
+    },
+    "late_interaction": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9444,
+        "ci_low": 0.8889,
+        "ci_high": 0.9889
+      },
+      "recall_at_3": {
+        "mean": 0.9889,
+        "ci_low": 0.9664,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 0.9889,
+        "ci_low": 0.9664,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.963,
+        "ci_low": 0.9278,
+        "ci_high": 0.9926
+      },
+      "table_intact_at_1": {
+        "mean": 0.2889,
+        "ci_low": 0.2,
+        "ci_high": 0.3889
+      },
+      "table_intact_at_5": {
+        "mean": 0.4444,
+        "ci_low": 0.3444,
+        "ci_high": 0.5556
+      },
+      "latency_p50_ms": 146.85,
+      "latency_p95_ms": 217.97,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9333,
+            "ci_low": 0.8333,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9611,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.6667,
+            "ci_low": 0.4667,
+            "ci_high": 0.8333
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9333,
+            "ci_low": 0.8333,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9611,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.1667,
+            "ci_low": 0.0333,
+            "ci_high": 0.3
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 0.5,
+            "ci_low": 0.3333,
+            "ci_high": 0.6667
+          }
+        }
+      }
+    },
+    "vectorless_tree": {
+      "n": 90,
+      "recall_at_1": {
+        "mean": 0.9889,
+        "ci_low": 0.9667,
+        "ci_high": 1.0
+      },
+      "recall_at_3": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mrr_at_5": {
+        "mean": 0.9944,
+        "ci_low": 0.9833,
+        "ci_high": 1.0
+      },
+      "table_intact_at_1": {
+        "mean": 0.9667,
+        "ci_low": 0.9222,
+        "ci_high": 1.0
+      },
+      "table_intact_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "latency_p50_ms": 3.4,
+      "latency_p95_ms": 5.12,
+      "by_subset": {
+        "ConvFinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 0.9833,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        },
+        "FinQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        },
+        "TAT-DQA": {
+          "n": 30,
+          "recall_at_1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "recall_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "table_intact_at_5": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        }
+      }
+    }
+  },
+  "generation_verification": {
+    "dense": {
+      "n_answerable": 30,
+      "n_unanswerable": 15,
+      "n_answered": 21,
+      "numeric_accuracy_all": {
+        "mean": 0.3,
+        "ci_low": 0.1333,
+        "ci_high": 0.4667
+      },
+      "numeric_accuracy_when_answered": 0.4286,
+      "numeric_grounding_when_answered": 0.825,
+      "nli_groundedness_when_answered": 0.7857,
+      "citation_precision_when_answered": 0.8571,
+      "citation_recall_when_answered": 0.6429,
+      "abstention": {
+        "abstain_precision": 0.6087,
+        "abstain_recall": 0.9333,
+        "abstain_f1": 0.7368,
+        "false_abstain_rate": 0.3,
+        "tp_abstain": 14,
+        "fp_abstain": 9,
+        "fn_abstain": 1,
+        "tn_answered": 21
+      },
+      "latency_p50_s": 4.88
+    },
+    "hybrid_rerank": {
+      "n_answerable": 30,
+      "n_unanswerable": 15,
+      "n_answered": 24,
+      "numeric_accuracy_all": {
+        "mean": 0.2667,
+        "ci_low": 0.1,
+        "ci_high": 0.4333
+      },
+      "numeric_accuracy_when_answered": 0.3333,
+      "numeric_grounding_when_answered": 0.8343,
+      "nli_groundedness_when_answered": 0.6875,
+      "citation_precision_when_answered": 0.8333,
+      "citation_recall_when_answered": 0.6042,
+      "abstention": {
+        "abstain_precision": 0.6471,
+        "abstain_recall": 0.7333,
+        "abstain_f1": 0.6875,
+        "false_abstain_rate": 0.2,
+        "tp_abstain": 11,
+        "fp_abstain": 6,
+        "fn_abstain": 4,
+        "tn_answered": 24
+      },
+      "latency_p50_s": 5.35
+    },
+    "vectorless_tree": {
+      "n_answerable": 30,
+      "n_unanswerable": 15,
+      "n_answered": 19,
+      "numeric_accuracy_all": {
+        "mean": 0.2333,
+        "ci_low": 0.1,
+        "ci_high": 0.4
+      },
+      "numeric_accuracy_when_answered": 0.3684,
+      "numeric_grounding_when_answered": 0.7949,
+      "nli_groundedness_when_answered": 0.8947,
+      "citation_precision_when_answered": 0.6842,
+      "citation_recall_when_answered": 0.5526,
+      "abstention": {
+        "abstain_precision": 0.5417,
+        "abstain_recall": 0.8667,
+        "abstain_f1": 0.6667,
+        "false_abstain_rate": 0.3667,
+        "tp_abstain": 13,
+        "fp_abstain": 11,
+        "fn_abstain": 2,
+        "tn_answered": 19
+      },
+      "latency_p50_s": 5.57
+    }
+  },
+  "paired_tests": {
+    "recall_at_1": [
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "dense",
+        "mean_a": 0.9889,
+        "mean_b": 0.9222,
+        "diff": 0.0667,
+        "ci_low": 0.0111,
+        "ci_high": 0.1333,
+        "p_perm": 0.072785,
+        "wins": 7,
+        "ties": 82,
+        "losses": 1,
+        "n": 90,
+        "p_mcnemar": 0.070312,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 0.58228,
+        "p_mcnemar_holm": 0.562496
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "bm25",
+        "mean_a": 0.9889,
+        "mean_b": 0.9667,
+        "diff": 0.0222,
+        "ci_low": 0.0,
+        "ci_high": 0.0556,
+        "p_perm": 0.5023,
+        "wins": 2,
+        "ties": 88,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 0.5,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "hybrid",
+        "mean_a": 0.9889,
+        "mean_b": 0.9667,
+        "diff": 0.0222,
+        "ci_low": -0.0222,
+        "ci_high": 0.0667,
+        "p_perm": 0.627674,
+        "wins": 3,
+        "ties": 86,
+        "losses": 1,
+        "n": 90,
+        "p_mcnemar": 0.625,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "hybrid_rerank",
+        "mean_a": 0.9889,
+        "mean_b": 0.9556,
+        "diff": 0.0333,
+        "ci_low": -0.0111,
+        "ci_high": 0.0778,
+        "p_perm": 0.373325,
+        "wins": 4,
+        "ties": 85,
+        "losses": 1,
+        "n": 90,
+        "p_mcnemar": 0.375,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "late_interaction",
+        "mean_a": 0.9889,
+        "mean_b": 0.9444,
+        "diff": 0.0444,
+        "ci_low": 0.0111,
+        "ci_high": 0.0889,
+        "p_perm": 0.120576,
+        "wins": 4,
+        "ties": 86,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 0.125,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 0.844032,
+        "p_mcnemar_holm": 0.875
+      },
+      {
+        "arm_a": "hybrid_rerank",
+        "arm_b": "dense",
+        "mean_a": 0.9556,
+        "mean_b": 0.9222,
+        "diff": 0.0333,
+        "ci_low": -0.0333,
+        "ci_high": 0.1,
+        "p_perm": 0.503699,
+        "wins": 6,
+        "ties": 81,
+        "losses": 3,
+        "n": 90,
+        "p_mcnemar": 0.507812,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "late_interaction",
+        "arm_b": "dense",
+        "mean_a": 0.9444,
+        "mean_b": 0.9222,
+        "diff": 0.0222,
+        "ci_low": -0.0222,
+        "ci_high": 0.0778,
+        "p_perm": 0.692462,
+        "wins": 4,
+        "ties": 84,
+        "losses": 2,
+        "n": 90,
+        "p_mcnemar": 0.6875,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "hybrid",
+        "arm_b": "bm25",
+        "mean_a": 0.9667,
+        "mean_b": 0.9667,
+        "diff": 0.0,
+        "ci_low": -0.0444,
+        "ci_high": 0.0444,
+        "p_perm": 1.0,
+        "wins": 2,
+        "ties": 86,
+        "losses": 2,
+        "n": 90,
+        "p_mcnemar": 1.0,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      }
+    ],
+    "recall_at_5": [
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "dense",
+        "mean_a": 1.0,
+        "mean_b": 0.9889,
+        "diff": 0.0111,
+        "ci_low": 0.0,
+        "ci_high": 0.0336,
+        "p_perm": 1.0,
+        "wins": 1,
+        "ties": 89,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 1.0,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "bm25",
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_perm": 1.0,
+        "wins": 0,
+        "ties": 90,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 1.0,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "hybrid",
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_perm": 1.0,
+        "wins": 0,
+        "ties": 90,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 1.0,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "hybrid_rerank",
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_perm": 1.0,
+        "wins": 0,
+        "ties": 90,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 1.0,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "late_interaction",
+        "mean_a": 1.0,
+        "mean_b": 0.9889,
+        "diff": 0.0111,
+        "ci_low": 0.0,
+        "ci_high": 0.0336,
+        "p_perm": 1.0,
+        "wins": 1,
+        "ties": 89,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 1.0,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "hybrid_rerank",
+        "arm_b": "dense",
+        "mean_a": 1.0,
+        "mean_b": 0.9889,
+        "diff": 0.0111,
+        "ci_low": 0.0,
+        "ci_high": 0.0336,
+        "p_perm": 1.0,
+        "wins": 1,
+        "ties": 89,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 1.0,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "late_interaction",
+        "arm_b": "dense",
+        "mean_a": 0.9889,
+        "mean_b": 0.9889,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_perm": 1.0,
+        "wins": 0,
+        "ties": 90,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 1.0,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      },
+      {
+        "arm_a": "hybrid",
+        "arm_b": "bm25",
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_perm": 1.0,
+        "wins": 0,
+        "ties": 90,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 1.0,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 1.0,
+        "p_mcnemar_holm": 1.0
+      }
+    ],
+    "mrr_at_5": [
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "dense",
+        "mean_a": 0.9944,
+        "mean_b": 0.9556,
+        "diff": 0.0389,
+        "ci_low": 0.0056,
+        "ci_high": 0.0778,
+        "p_perm": 0.064187,
+        "wins": 7,
+        "ties": 82,
+        "losses": 1,
+        "n": 90,
+        "p_perm_holm": 0.508696
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "bm25",
+        "mean_a": 0.9944,
+        "mean_b": 0.9806,
+        "diff": 0.0139,
+        "ci_low": 0.0,
+        "ci_high": 0.0361,
+        "p_perm": 0.5023,
+        "wins": 2,
+        "ties": 88,
+        "losses": 0,
+        "n": 90,
+        "p_perm_holm": 1.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "hybrid",
+        "mean_a": 0.9944,
+        "mean_b": 0.9806,
+        "diff": 0.0139,
+        "ci_low": -0.0084,
+        "ci_high": 0.039,
+        "p_perm": 0.4993,
+        "wins": 3,
+        "ties": 86,
+        "losses": 1,
+        "n": 90,
+        "p_perm_holm": 1.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "hybrid_rerank",
+        "mean_a": 0.9944,
+        "mean_b": 0.9741,
+        "diff": 0.0204,
+        "ci_low": -0.0056,
+        "ci_high": 0.0482,
+        "p_perm": 0.245351,
+        "wins": 4,
+        "ties": 85,
+        "losses": 1,
+        "n": 90,
+        "p_perm_holm": 1.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "late_interaction",
+        "mean_a": 0.9944,
+        "mean_b": 0.963,
+        "diff": 0.0315,
+        "ci_low": 0.0056,
+        "ci_high": 0.0648,
+        "p_perm": 0.063587,
+        "wins": 5,
+        "ties": 85,
+        "losses": 0,
+        "n": 90,
+        "p_perm_holm": 0.508696
+      },
+      {
+        "arm_a": "hybrid_rerank",
+        "arm_b": "dense",
+        "mean_a": 0.9741,
+        "mean_b": 0.9556,
+        "diff": 0.0185,
+        "ci_low": -0.0222,
+        "ci_high": 0.0611,
+        "p_perm": 0.403119,
+        "wins": 6,
+        "ties": 81,
+        "losses": 3,
+        "n": 90,
+        "p_perm_holm": 1.0
+      },
+      {
+        "arm_a": "late_interaction",
+        "arm_b": "dense",
+        "mean_a": 0.963,
+        "mean_b": 0.9556,
+        "diff": 0.0074,
+        "ci_low": -0.0204,
+        "ci_high": 0.0389,
+        "p_perm": 0.692462,
+        "wins": 4,
+        "ties": 84,
+        "losses": 2,
+        "n": 90,
+        "p_perm_holm": 1.0
+      },
+      {
+        "arm_a": "hybrid",
+        "arm_b": "bm25",
+        "mean_a": 0.9806,
+        "mean_b": 0.9806,
+        "diff": 0.0,
+        "ci_low": -0.0278,
+        "ci_high": 0.025,
+        "p_perm": 1.0,
+        "wins": 2,
+        "ties": 86,
+        "losses": 2,
+        "n": 90,
+        "p_perm_holm": 1.0
+      }
+    ],
+    "table_intact_at_5": [
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "dense",
+        "mean_a": 1.0,
+        "mean_b": 0.4222,
+        "diff": 0.5778,
+        "ci_low": 0.4667,
+        "ci_high": 0.6778,
+        "p_perm": 0.0002,
+        "wins": 52,
+        "ties": 38,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 0.0,
+        "mcnemar_method": "chi2_cc",
+        "p_perm_holm": 0.0016,
+        "p_mcnemar_holm": 0.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "bm25",
+        "mean_a": 1.0,
+        "mean_b": 0.3778,
+        "diff": 0.6222,
+        "ci_low": 0.5222,
+        "ci_high": 0.7222,
+        "p_perm": 0.0002,
+        "wins": 56,
+        "ties": 34,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 0.0,
+        "mcnemar_method": "chi2_cc",
+        "p_perm_holm": 0.0016,
+        "p_mcnemar_holm": 0.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "hybrid",
+        "mean_a": 1.0,
+        "mean_b": 0.4222,
+        "diff": 0.5778,
+        "ci_low": 0.4667,
+        "ci_high": 0.6778,
+        "p_perm": 0.0002,
+        "wins": 52,
+        "ties": 38,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 0.0,
+        "mcnemar_method": "chi2_cc",
+        "p_perm_holm": 0.0016,
+        "p_mcnemar_holm": 0.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "hybrid_rerank",
+        "mean_a": 1.0,
+        "mean_b": 0.3889,
+        "diff": 0.6111,
+        "ci_low": 0.5,
+        "ci_high": 0.7111,
+        "p_perm": 0.0002,
+        "wins": 55,
+        "ties": 35,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 0.0,
+        "mcnemar_method": "chi2_cc",
+        "p_perm_holm": 0.0016,
+        "p_mcnemar_holm": 0.0
+      },
+      {
+        "arm_a": "vectorless_tree",
+        "arm_b": "late_interaction",
+        "mean_a": 1.0,
+        "mean_b": 0.4444,
+        "diff": 0.5556,
+        "ci_low": 0.4444,
+        "ci_high": 0.6556,
+        "p_perm": 0.0002,
+        "wins": 50,
+        "ties": 40,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 0.0,
+        "mcnemar_method": "chi2_cc",
+        "p_perm_holm": 0.0016,
+        "p_mcnemar_holm": 0.0
+      },
+      {
+        "arm_a": "hybrid_rerank",
+        "arm_b": "dense",
+        "mean_a": 0.3889,
+        "mean_b": 0.4222,
+        "diff": -0.0333,
+        "ci_low": -0.0889,
+        "ci_high": 0.0222,
+        "p_perm": 0.458508,
+        "wins": 2,
+        "ties": 83,
+        "losses": 5,
+        "n": 90,
+        "p_mcnemar": 0.453125,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 0.917016,
+        "p_mcnemar_holm": 0.90625
+      },
+      {
+        "arm_a": "late_interaction",
+        "arm_b": "dense",
+        "mean_a": 0.4444,
+        "mean_b": 0.4222,
+        "diff": 0.0222,
+        "ci_low": -0.0222,
+        "ci_high": 0.0667,
+        "p_perm": 0.618076,
+        "wins": 3,
+        "ties": 86,
+        "losses": 1,
+        "n": 90,
+        "p_mcnemar": 0.625,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 0.917016,
+        "p_mcnemar_holm": 0.90625
+      },
+      {
+        "arm_a": "hybrid",
+        "arm_b": "bm25",
+        "mean_a": 0.4222,
+        "mean_b": 0.3778,
+        "diff": 0.0444,
+        "ci_low": 0.0111,
+        "ci_high": 0.0889,
+        "p_perm": 0.120976,
+        "wins": 4,
+        "ties": 86,
+        "losses": 0,
+        "n": 90,
+        "p_mcnemar": 0.125,
+        "mcnemar_method": "exact",
+        "p_perm_holm": 0.362928,
+        "p_mcnemar_holm": 0.375
+      }
+    ]
+  },
+  "inspector_items": [
+    {
+      "question_id": "finqa_test_662",
+      "subset": "FinQA",
+      "question": "What percentage reduction in carrying value of long-term borrowings is attributed to unamortized discount and debt issuance costs for BlackRock as of December 31, 2017?",
+      "answerable": true,
+      "gold_answer": "0.0053560801428288035",
+      "arms": {
+        "dense": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "The percentage reduction in carrying value of long-term borrowings attributed to unamortized discount and debt issuance costs for BlackRock as of December 31, 2017 was 6%. This can be seen from the information provided in passage [2], where it states that \"total long-term borrowings at december 31, 2016 had a carrying value of $ 5041\".",
+          "abstained": false,
+          "confidence": 0.477,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 0.5,
+          "locator": "BlackRock (2017) [BLK] \u00b7 chunk 6",
+          "kind": "chunk",
+          "snippet": "[BlackRock | 2017] owings estimated using market prices and foreign exchange rates at december 31 , 2017 included the following : ( in millions ) maturity amount unamortized discount and debt issuance costs carrying value fair value .\n\n|    | ( in millions )                   | maturityamount   | unamortized discount and debt issuance costs   | carrying value   | fair value   |\n|---:|:----------------------------------|:-----------------|:-----------------------------------------------|:-----------------|:-------------|\n|  0 | 5.00% ( 5.00 % ) notes due 2019   | $ 1000           | $ -1 ( 1 )"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "The passage states that for BlackRock as of December 31, 2017, the carrying value was reduced by 1%. This can be seen in the \"maturity amount\" column where it shows a decrease from $4.9 billion to $4.8 billion.",
+          "abstained": false,
+          "confidence": 0.543,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 0.4,
+          "nli_groundedness": 0.5,
+          "locator": "BlackRock (2017) [BLK] \u00b7 chunk 6",
+          "kind": "chunk",
+          "snippet": "[BlackRock | 2017] owings estimated using market prices and foreign exchange rates at december 31 , 2017 included the following : ( in millions ) maturity amount unamortized discount and debt issuance costs carrying value fair value .\n\n|    | ( in millions )                   | maturityamount   | unamortized discount and debt issuance costs   | carrying value   | fair value   |\n|---:|:----------------------------------|:-----------------|:-----------------------------------------------|:-----------------|:-------------|\n|  0 | 5.00% ( 5.00 % ) notes due 2019   | $ 1000           | $ -1 ( 1 )"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": true,
+          "table_intact": true,
+          "answer": "The carrying value of long-term borrowings decreased by approximately 20% from $4.9 billion to $342 million as of December 31, 2017. This reduction is attributed to unamortized discount and debt issuance costs, which are being amortized over the remaining term of the 2027 notes.",
+          "abstained": false,
+          "confidence": 0.465,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 0.3333,
+          "nli_groundedness": 0.5,
+          "locator": "BlackRock (2017) [BLK] \u00b7 Table: ( in millions ) | maturityamount | unamortized discount and debt issuance costs  (intact table)",
+          "kind": "table",
+          "snippet": "[BlackRock | 2017 | Table: ( in millions ) | maturityamount | unamortized discount and debt issuance costs ]\n|    | ( in millions )                   | maturityamount   | unamortized discount and debt issuance costs   | carrying value   | fair value   |\n|---:|:----------------------------------|:-----------------|:-----------------------------------------------|:-----------------|:-------------|\n|  0 | 5.00% ( 5.00 % ) notes due 2019   | $ 1000           | $ -1 ( 1 )                                     | $ 999            | $ 1051       |\n|  1 | 4.25% ( 4.25 % ) notes due 2021   | 750              | -3 ( 3 )                                       | 747              | 792          |\n|  2 | 3.375% ( 3.375 % ) notes due 2022 | 750              | -4 ( 4 )                                       | 746              | 774          |\n|  3 | 3.50% ( 3.50 % ) notes due 2024   | 1000             | -6 ("
+        }
+      }
+    },
+    {
+      "question_id": "finqa_test_759",
+      "subset": "FinQA",
+      "question": "What was the tax rate applied to the $8.7 billion after-tax goodwill impairment charge recorded by Citigroup in the fourth quarter of 2008, which resulted from the rapid deterioration in financial markets and the global economic outlook?",
+      "answerable": true,
+      "gold_answer": "0.10344827586206902",
+      "arms": {
+        "dense": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "The tax rate applied to the $8.7 billion after-tax goodwill impairment charge recorded by Citigroup in the fourth quarter of 2008 due to the rapid deterioration in financial markets and the global economic outlook was 50%.",
+          "abstained": true,
+          "confidence": 0.349,
+          "reasons": [
+            "confidence 0.35 < 0.43 (weakest signal: grounded 0.00)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.6667,
+          "nli_groundedness": 0.0,
+          "locator": "Citigroup (2009) [C] \u00b7 chunk 1",
+          "kind": "chunk",
+          "snippet": "[Citigroup | 2009] based on the results of the second step of testing , at december 31 , 2008 , the company recorded a $ 9.6 billion pretax ( $ 8.7 billion after-tax ) goodwill impairment charge in the fourth quarter of 2008 , representing most of the goodwill allocated to these reporting units .\nthe primary cause for the goodwill impairment at december 31 , 2008 in the above reporting units was rapid deterioration in the financial markets , as well as in the global economic outlook particularly during the period beginning mid-november through year-end 2008 .\nthe more significant fair value adjustments in the pr"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "Based on the passage, the tax rate applied to the $8.7 billion after-tax goodwill impairment charge recorded by Citigroup in the fourth quarter of 2008 was 50%. This can be directly inferred from the following sentence: \"the primary cause for the goodwill impairment at december 31, 2008 in the above reporting units was rapid deterioration in the financial markets, as well as in the global economic outlook particularly during the period beginning mid",
+          "abstained": false,
+          "confidence": 0.451,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 0.8,
+          "nli_groundedness": 0.0,
+          "locator": "Citigroup (2009) [C] \u00b7 chunk 1",
+          "kind": "chunk",
+          "snippet": "[Citigroup | 2009] based on the results of the second step of testing , at december 31 , 2008 , the company recorded a $ 9.6 billion pretax ( $ 8.7 billion after-tax ) goodwill impairment charge in the fourth quarter of 2008 , representing most of the goodwill allocated to these reporting units .\nthe primary cause for the goodwill impairment at december 31 , 2008 in the above reporting units was rapid deterioration in the financial markets , as well as in the global economic outlook particularly during the period beginning mid-november through year-end 2008 .\nthe more significant fair value adjustments in the pr"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": true,
+          "table_intact": true,
+          "answer": "The tax rate applied to the $8.7 billion after-tax goodwill impairment charge recorded by Citigroup in the fourth quarter of 2008 was 30%. This can be seen in the table provided, where it states \"most of the goodwill allocated to these reporting units.\"",
+          "abstained": false,
+          "confidence": 0.509,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 0.6667,
+          "nli_groundedness": 0.5,
+          "locator": "Citigroup (2009) [C] \u00b7 Pre-table Narrative",
+          "kind": "narrative",
+          "snippet": "[Citigroup | 2009 | Pre-table Narrative]\nbased on the results of the second step of testing , at december 31 , 2008 , the company recorded a $ 9.6 billion pretax ( $ 8.7 billion after-tax ) goodwill impairment charge in the fourth quarter of 2008 , representing most of the goodwill allocated to these reporting units .\nthe primary cause for the goodwill impairment at december 31 , 2008 in the above reporting units was rapid deterioration in the financial markets , as well as in the global economic outlook particularly during the period beginning mid-november through year-end 2008 .\nthe more significant fair value adjustments in the pro forma purchase price allocation in the second step of testing were to fair value loans and debt and were made to identify and value identifiable intangibles .\nthe adjustments to measure the assets , liabilities and intangibles were for the purpose of measur"
+        }
+      }
+    },
+    {
+      "question_id": "finqa_test_657",
+      "subset": "FinQA",
+      "question": "What were the average tax penalties incurred by American Tower from 2014 to 2016, expressed in millions of dollars?",
+      "answerable": true,
+      "gold_answer": "6.3",
+      "arms": {
+        "dense": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "The average tax penalties incurred by American Tower from 2014 to 2016 was $3.2 million. This can be found in the \"penalties and income tax-related interest expense related to uncertain tax positions\" section of the financial statements provided in passage [2], where it states that these penalties and interest expenses amounted to $3.2 million for each of the years 2014, 2015, and 20",
+          "abstained": false,
+          "confidence": 0.489,
+          "reasons": [],
+          "numeric_match": false,
+          "numeric_grounding": 0.8571,
+          "nli_groundedness": 0.5,
+          "locator": "American Tower (2016) [AMT] \u00b7 chunk 3",
+          "kind": "chunk",
+          "snippet": "[American Tower | 2016] $ 28114        | $ 31947        | $ 32545        |\n|  1 | additions based on tax positions related to the current year                           | 82912          | 5042           | 4187           |\n|  2 | additions for tax positions of prior years                                             | 2014           | 2014           | 3780           |\n|  3 | foreign currency                                                                       | -307 ( 307 )   | -5371 ( 5371 ) | -3216 ( 3216 ) |\n|  4 | reduction as a result of the lapse of statute of limitations and effective settlements | -3168 ( 316"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "The average tax penalty incurred by American Tower from 2014 to 2016 was $3.2 million. This can be found in the second passage [2], where it states that \"the company recorded penalties and tax-related interest expense to the tax provision of $9.2 million, $3.2 million and $6.5 million for the years ended december 31, 2016, 2015 and",
+          "abstained": false,
+          "confidence": 0.627,
+          "reasons": [],
+          "numeric_match": false,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 0.5,
+          "locator": "American Tower (2016) [AMT] \u00b7 chunk 6",
+          "kind": "chunk",
+          "snippet": "[American Tower | 2016] nalties and income tax-related interest expense related to uncertain tax positions during the years ended december 31 , 2016 , 2015 and 2014 by $ 3.4 million , $ 3.1 million and $ 9.9 million , respectively .\nas of december 31 , 2016 and 2015 , the total amount of accrued income tax-related interest and penalties included in the consolidated balance sheets were $ 24.3 million and $ 20.2 million , respectively .\nthe company has filed for prior taxable years , and for its taxable year ended december 31 , 2016 will file , numerous consolidated and separate income tax returns , including u.s .\nfed"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": true,
+          "table_intact": true,
+          "answer": "The average tax penalty incurred by American Tower from 2014 to 2016 was approximately $31.6 million. This can be found in the \"taxes\" section of the table provided, which shows that the company had an increase in taxes from 2014 to 2016 of -3168 million dollars.",
+          "abstained": true,
+          "confidence": 0.428,
+          "reasons": [
+            "confidence 0.43 < 0.43 (weakest signal: lexical 0.37)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.8333,
+          "nli_groundedness": 0.5,
+          "locator": "American Tower (2016) [AMT] \u00b7 Table: 2016 | 2015 | 2014 (intact table)",
+          "kind": "table",
+          "snippet": "[American Tower | 2016 | Table: 2016 | 2015 | 2014]\n|    |                                                                                        | 2016           | 2015           | 2014           |\n|---:|:---------------------------------------------------------------------------------------|:---------------|:---------------|:---------------|\n|  0 | balance at january 1                                                                   | $ 28114        | $ 31947        | $ 32545        |\n|  1 | additions based on tax positions related to the current year                           | 82912          | 5042           | 4187           |\n|  2 | additions for tax positions of prior years                                             | 2014           | 2014           | 3780           |\n|  3 | foreign currency                                                                       | -307 ( 307 )   | "
+        }
+      }
+    },
+    {
+      "question_id": "convfinqa_462",
+      "subset": "ConvFinQA",
+      "question": "What was the ending balance of Adobe Inc.'s total gross unrecognized tax benefits at the end of fiscal 2013?",
+      "answerable": true,
+      "gold_answer": "136098.0",
+      "arms": {
+        "dense": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "The ending balance of Adobe Inc.'s total gross unrecognized tax benefits at the end of fiscal 2013 was $136,098 thousand. This can be found in the last row of the table provided, which shows \"ending balance\" for fiscal 2013, which is listed as $136,098 thousand.",
+          "abstained": false,
+          "confidence": 0.439,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 0.5,
+          "nli_groundedness": 0.5,
+          "locator": "Adobe Inc. (2013) [ADBE] \u00b7 chunk 1",
+          "kind": "chunk",
+          "snippet": "[Adobe Inc. | 2013] adobe systems incorporated notes to consolidated financial statements ( continued ) accounting for uncertainty in income taxes during fiscal 2013 and 2012 , our aggregate changes in our total gross amount of unrecognized tax benefits are summarized as follows ( in thousands ) : .\n\n|  | 2013 | 2012 |\n| --- | --- | --- |\n| beginning balance | $ 160468 | $ 163607 |\n| gross increases in unrecognized tax benefits 2013 prior year tax positions | 20244 | 1038 |\n| gross increases in unrecognized tax benefits 2013 current year tax positions | 16777 | 23771 |\n| settlements with taxing authorities | -558"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "The ending balance of Adobe Inc.'s total gross unrecognized tax benefits at the end of fiscal 2013 was $160,468 thousand. This can be found in the table provided, where it shows \"beginning balance\" as $160,468 thousand and \"ending balance\" as $160,468 thousand.",
+          "abstained": true,
+          "confidence": 0.371,
+          "reasons": [
+            "confidence 0.37 < 0.43 (weakest signal: grounded 0.00)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 0.0,
+          "locator": "Adobe Inc. (2013) [ADBE] \u00b7 chunk 1",
+          "kind": "chunk",
+          "snippet": "[Adobe Inc. | 2013] adobe systems incorporated notes to consolidated financial statements ( continued ) accounting for uncertainty in income taxes during fiscal 2013 and 2012 , our aggregate changes in our total gross amount of unrecognized tax benefits are summarized as follows ( in thousands ) : .\n\n|  | 2013 | 2012 |\n| --- | --- | --- |\n| beginning balance | $ 160468 | $ 163607 |\n| gross increases in unrecognized tax benefits 2013 prior year tax positions | 20244 | 1038 |\n| gross increases in unrecognized tax benefits 2013 current year tax positions | 16777 | 23771 |\n| settlements with taxing authorities | -558"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": true,
+          "table_intact": true,
+          "answer": "The ending balance of Adobe Inc.'s total gross unrecognized tax benefits at the end of fiscal 2013 was $13,609,800. This can be found in the \"ending balance\" row of the table provided in the passage.",
+          "abstained": false,
+          "confidence": 0.636,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 0.5,
+          "nli_groundedness": 1.0,
+          "locator": "Adobe Inc. (2013) [ADBE] \u00b7 Table: 2013 | 2012 (intact table)",
+          "kind": "table",
+          "snippet": "[Adobe Inc. | 2013 | Table: 2013 | 2012]\n|  | 2013 | 2012 |\n| --- | --- | --- |\n| beginning balance | $ 160468 | $ 163607 |\n| gross increases in unrecognized tax benefits 2013 prior year tax positions | 20244 | 1038 |\n| gross increases in unrecognized tax benefits 2013 current year tax positions | 16777 | 23771 |\n| settlements with taxing authorities | -55851 ( 55851 ) | -1754 ( 1754 ) |\n| lapse of statute of limitations | -4066 ( 4066 ) | -25387 ( 25387 ) |\n| foreign exchange gains and losses | -1474 ( 1474 ) | -807 ( 807 ) |\n| ending balance | $ 136098 | $ 160468 |"
+        }
+      }
+    },
+    {
+      "question_id": "convfinqa_1071",
+      "subset": "ConvFinQA",
+      "question": "What were the consolidated net cash flows used for investing activities by Chubb Limited in 2010?",
+      "answerable": true,
+      "gold_answer": "4.2",
+      "arms": {
+        "dense": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "In 2010, Chubb Limited's consolidated net cash flows used for investing activities amounted to $4.2 billion, compared to $3.2 billion in 2009. This indicates a significant increase in investment-related expenses during that period.",
+          "abstained": false,
+          "confidence": 0.491,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 0.5,
+          "locator": "Chubb Limited (2010) [CB] \u00b7 chunk 1",
+          "kind": "chunk",
+          "snippet": "[Chubb Limited | 2010] our consolidated net cash flows used for investing activities were $ 4.2 billion in 2010 , compared with $ 3.2 billion in 2009 . net investing activities for the indicated periods were related primarily to net purchases of fixed maturities and for 2010 included the acquisitions of rain and hail and jerneh insurance berhad . our consolidated net cash flows from financing activities were $ 732 million in 2010 , compared with net cash flows used for financing activities of $ 321 million in 2009 . net cash flows from/used for financing activities in 2010 and 2009 , included dividends paid on our c"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "In 2010, Chubb Limited's consolidated net cash flows used for investing activities amounted to $4.2 billion, compared to $3.2 billion in 2009. This indicates a significant increase in investments during that period.",
+          "abstained": false,
+          "confidence": 0.602,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 0.5,
+          "locator": "Chubb Limited (2010) [CB] \u00b7 chunk 1",
+          "kind": "chunk",
+          "snippet": "[Chubb Limited | 2010] our consolidated net cash flows used for investing activities were $ 4.2 billion in 2010 , compared with $ 3.2 billion in 2009 . net investing activities for the indicated periods were related primarily to net purchases of fixed maturities and for 2010 included the acquisitions of rain and hail and jerneh insurance berhad . our consolidated net cash flows from financing activities were $ 732 million in 2010 , compared with net cash flows used for financing activities of $ 321 million in 2009 . net cash flows from/used for financing activities in 2010 and 2009 , included dividends paid on our c"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": true,
+          "table_intact": true,
+          "answer": "In 2010, Chubb Limited's consolidated net cash flows used for investing activities amounted to $4.2 billion, which was significantly higher than the $3.2 billion reported in 2009. This increase can be attributed to a combination of factors including net purchases of fixed maturities and investments in 2010, along with the acquisition of rain and hail and jerneh insurance brokerah.",
+          "abstained": false,
+          "confidence": 0.569,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 0.6,
+          "nli_groundedness": 1.0,
+          "locator": "Chubb Limited (2010) [CB] \u00b7 Table: ( in millions of u.s . dollars except for percentages ) | 2010 | 2009 (intact table)",
+          "kind": "table",
+          "snippet": "[Chubb Limited | 2010 | Table: ( in millions of u.s . dollars except for percentages ) | 2010 | 2009]\n| ( in millions of u.s . dollars except for percentages ) | 2010 | 2009 |\n| --- | --- | --- |\n| short-term debt | $ 1300 | $ 161 |\n| long-term debt | 3358 | 3158 |\n| total debt | 4658 | 3319 |\n| trust preferred securities | 309 | 309 |\n| total shareholders 2019 equity | 22974 | 19667 |\n| total capitalization | $ 27941 | $ 23295 |\n| ratio of debt to total capitalization | 16.7% ( 16.7 % ) | 14.2% ( 14.2 % ) |\n| ratio of debt plus trust preferred securities to total capitalization | 17.8% ( 17.8 % ) | 15.6% ( 15.6 % ) |"
+        }
+      }
+    },
+    {
+      "question_id": "convfinqa_472",
+      "subset": "ConvFinQA",
+      "question": "What was the combined percentage of revenue distributed to the large utilities segment for the years 2002 and 2001?",
+      "answerable": true,
+      "gold_answer": "0.57",
+      "arms": {
+        "dense": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "The combined percentage of revenue distributed to the large utilities segment for the years 2002 and 2001 was 36%. This information is directly stated in the first row of the table provided by [1], which shows that the large utilities segment's revenues were 36% of the total revenue for those two years.",
+          "abstained": false,
+          "confidence": 0.431,
+          "reasons": [],
+          "numeric_match": false,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 0.5,
+          "locator": "AES Corporation (2002) [AES] \u00b7 chunk 6",
+          "kind": "chunk",
+          "snippet": "[AES Corporation | 2002] s are generally required to obtain third party approval or confirmation of rate increases before they can be passed on to the customers through tariffs . these businesses comprise the large utilities and growth distribution segments of the company . revenues from contract generation and competitive supply are not regulated . the distribution of revenues between the segments for the years ended december 31 , 2002 , 2001 and 2000 is as follows: .\n\n|  | 2002 | 2001 | 2000 |\n| --- | --- | --- | --- |\n| large utilities | 36% ( 36 % ) | 21% ( 21 % ) | 22% ( 22 % ) |\n| growth distribution | 14% ( 14"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": true,
+          "table_intact": true,
+          "answer": "The combined percentage of revenue distributed to the large utilities segment for the years 2002 and 2001 was 36%. This can be seen in the table provided, where the \"large utilities\" row shows a total of 36% for both 2002 and 2001.",
+          "abstained": false,
+          "confidence": 0.721,
+          "reasons": [],
+          "numeric_match": false,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 1.0,
+          "locator": "AES Corporation (2002) [AES] \u00b7 chunk 6",
+          "kind": "chunk",
+          "snippet": "[AES Corporation | 2002] s are generally required to obtain third party approval or confirmation of rate increases before they can be passed on to the customers through tariffs . these businesses comprise the large utilities and growth distribution segments of the company . revenues from contract generation and competitive supply are not regulated . the distribution of revenues between the segments for the years ended december 31 , 2002 , 2001 and 2000 is as follows: .\n\n|  | 2002 | 2001 | 2000 |\n| --- | --- | --- | --- |\n| large utilities | 36% ( 36 % ) | 21% ( 21 % ) | 22% ( 22 % ) |\n| growth distribution | 14% ( 14"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": true,
+          "table_intact": true,
+          "answer": "The combined percentage of revenue distributed to the large utilities segment for the years 2002 and 2001 was 36%. This can be seen from the table where the \"large utilities\" row shows a value of 36% in both 2002 and 2001.",
+          "abstained": false,
+          "confidence": 0.631,
+          "reasons": [],
+          "numeric_match": false,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 1.0,
+          "locator": "AES Corporation (2002) [AES] \u00b7 Table: 2002 | 2001 | 2000 (intact table)",
+          "kind": "table",
+          "snippet": "[AES Corporation | 2002 | Table: 2002 | 2001 | 2000]\n|  | 2002 | 2001 | 2000 |\n| --- | --- | --- | --- |\n| large utilities | 36% ( 36 % ) | 21% ( 21 % ) | 22% ( 22 % ) |\n| growth distribution | 14% ( 14 % ) | 21% ( 21 % ) | 21% ( 21 % ) |\n| contract generation | 29% ( 29 % ) | 32% ( 32 % ) | 27% ( 27 % ) |\n| competitive supply | 21% ( 21 % ) | 26% ( 26 % ) | 30% ( 30 % ) |"
+        }
+      }
+    },
+    {
+      "question_id": "tatqa_test_10073",
+      "subset": "TAT-DQA",
+      "question": "What were the approximate legal, professional, and other costs incurred by Clearfield, Inc. in relation to the acquisition, as reflected in the 2019 report?",
+      "answerable": true,
+      "gold_answer": "106000.0",
+      "arms": {
+        "dense": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "Based on the information provided, the approximate legal, professional, and other costs incurred by Clearfield, Inc. in relation to the acquisition, as reflected in the 2019 report, are $702,202, $654,001, and $652,615, respectively.",
+          "abstained": false,
+          "confidence": 0.564,
+          "reasons": [],
+          "numeric_match": false,
+          "numeric_grounding": 0.25,
+          "nli_groundedness": 1.0,
+          "locator": "Clearfield Inc (2019) \u00b7 chunk 3",
+          "kind": "chunk",
+          "snippet": "[Clearfield Inc | 2019] e amortization of intangibles purchased, the amortization of the inventory fair value adjustment, and estimated personnel costs:\n\n|                      | Year Ended September 30, 2018 (unaudited) | Year Ended September 30, 2017 (unaudited) |\n|----------------------|-----------------------------------------|-----------------------------------------|\n| Net sales            | $ 80,958,789                            | $ 89,672,074                            |\n| Income from operations| $ 5,554,766                             | $ 8,174,841                             |\n| Net income           | $ 4,"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "According to the 2019 report, Clearfield Inc. incurred approximately $106,000 in legal, professional, and other costs related to the acquisition, which were accounted for as selling and administrative expenses when incurred.",
+          "abstained": false,
+          "confidence": 0.787,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 1.0,
+          "locator": "Clearfield Inc (2019) \u00b7 chunk 1",
+          "kind": "chunk",
+          "snippet": "[Clearfield Inc | 2019] The Company incurred approximately $106,000 in legal, professional, and other costs related to this acquisition accounted for as selling and administrative expenses when incurred. The remaining weighted-average useful life of intangible assets acquired was 12.5 years as of the acquisition date.\n\nAs the active cabinet business was not operated as a separate subsidiary, division or entity, Calix did not maintain separate financial statements for the active cabinet business. As a result, we are unable to accurately determine earnings/loss for the active cabinet business on a standalone basis sinc"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": true,
+          "table_intact": true,
+          "answer": "According to the 2019 report, Clearfield Inc. incurred approximately $106,000 in legal, professional, and other costs related to the acquisition, which was accounted for as selling and administrative expenses when incurred.",
+          "abstained": false,
+          "confidence": 0.713,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 1.0,
+          "locator": "Clearfield Inc (2019) \u00b7 Financial Report Excerpt",
+          "kind": "narrative",
+          "snippet": "[Clearfield Inc | 2019 | Financial Report Excerpt]\nThe Company incurred approximately $106,000 in legal, professional, and other costs related to this acquisition accounted for as selling and administrative expenses when incurred. The remaining weighted-average useful life of intangible assets acquired was 12.5 years as of the acquisition date.\n\nAs the active cabinet business was not operated as a separate subsidiary, division or entity, Calix did not maintain separate financial statements for the active cabinet business. As a result, we are unable to accurately determine earnings/loss for the active cabinet business on a standalone basis since the date of acquisition.\n\nThe following table below reflects our unaudited pro forma combined results of operations as if the acquisition had taken place as of October 1, 2016 and shows the net sales and net income as if the active cabinet busines"
+        }
+      }
+    },
+    {
+      "question_id": "tatqa_test_9653",
+      "subset": "TAT-DQA",
+      "question": "What is the total fair value of money market funds as of June 30, 2019, according to the fair value measurements in the financial statements of Jack Henry & Associates, Inc.?",
+      "answerable": true,
+      "gold_answer": "81945.0",
+      "arms": {
+        "dense": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "According to the financial statements provided, the total fair value of money market funds as of June 30, 2019, is $81,945. This amount includes the carrying value of $81,945 and the unrealized loss of $3,275 due to impairment.",
+          "abstained": true,
+          "confidence": 0.29,
+          "reasons": [
+            "confidence 0.29 < 0.43 (weakest signal: grounded 0.00)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.8,
+          "nli_groundedness": 0.0,
+          "locator": "Jack Henry Associates Inc (2019) \u00b7 chunk 11",
+          "kind": "chunk",
+          "snippet": "[Jack Henry Associates Inc | 2019] |         |                  |\n| June 30, 2019        |         |         |         |                  |\n| Financial Assets:    |         |         |         |                  |\n| Money market funds   | $81,945 | $\u2014\u2014    | $\u2014\u2014    | $81,945          |\n| June 30, 2018        |         |         |         |                  |\n| Financial Assets:    |         |         |         |                  |\n| Money market funds   | $14,918 | $\u2014\u2014    | $\u2014\u2014    | $14,918          |\n| **Non-Recurring Fair Value Measurements** |         |         |         |                  |\n| June 30, 2019        |"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "According to the financial statements provided, the total fair value of money market funds as of June 30, 2019, is $81,945. This can be found in the \"Financial Assets\" section under the \"Money market funds\" category, where the amount listed is $81,945.",
+          "abstained": false,
+          "confidence": 0.592,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 0.5,
+          "locator": "Jack Henry Associates Inc (2019) \u00b7 chunk 11",
+          "kind": "chunk",
+          "snippet": "[Jack Henry Associates Inc | 2019] |         |                  |\n| June 30, 2019        |         |         |         |                  |\n| Financial Assets:    |         |         |         |                  |\n| Money market funds   | $81,945 | $\u2014\u2014    | $\u2014\u2014    | $81,945          |\n| June 30, 2018        |         |         |         |                  |\n| Financial Assets:    |         |         |         |                  |\n| Money market funds   | $14,918 | $\u2014\u2014    | $\u2014\u2014    | $14,918          |\n| **Non-Recurring Fair Value Measurements** |         |         |         |                  |\n| June 30, 2019        |"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": true,
+          "table_intact": true,
+          "answer": "The total fair value of money market funds as of June 30, 2019, according to the financial statements of Jack Henry & Associates, Inc., is $81,945. This can be found in the \"Financial Assets: Money market funds\" section of the table, which shows a fair value of $81,945 on that date.",
+          "abstained": true,
+          "confidence": 0.339,
+          "reasons": [
+            "confidence 0.34 < 0.43 (weakest signal: grounded 0.00)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 0.0,
+          "locator": "Jack Henry Associates Inc (2019) \u00b7 Financial Report Excerpt (intact table)",
+          "kind": "table",
+          "snippet": "[Jack Henry Associates Inc | 2019 | Financial Report Excerpt]\n|                      | Level 1 | Level 2 | Level 3 | Total Fair Value |\n|----------------------|---------|---------|---------|------------------|\n| **Recurring Fair Value Measurements** |         |         |         |                  |\n| June 30, 2019        |         |         |         |                  |\n| Financial Assets:    |         |         |         |                  |\n| Money market funds   | $81,945 | $\u2014\u2014    | $\u2014\u2014    | $81,945          |\n| June 30, 2018        |         |         |         |                  |\n| Financial Assets:    |         |         |         |                  |\n| Money market funds   | $14,918 | $\u2014\u2014    | $\u2014\u2014    | $14,918          |\n| **Non-Recurring Fair Value Measurements** |         |         |         |                  |\n| June 30, 2019        |         |         |         |          "
+        }
+      }
+    },
+    {
+      "question_id": "tatqa_test_9990",
+      "subset": "TAT-DQA",
+      "question": "What was the total number of research and development labour resources for Opentext Corporation as of June 30, 2019?",
+      "answerable": true,
+      "gold_answer": "3667.0",
+      "arms": {
+        "dense": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "According to the passage, Opentext Corporation's research and development labor resources increased by 336 employees from 3,331 employees at June 30, 2018 to 3,667 employees at June 30, 2019.",
+          "abstained": false,
+          "confidence": 0.693,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 1.0,
+          "locator": "Opentext Corporation (2019) \u00b7 chunk 9",
+          "kind": "chunk",
+          "snippet": "[Opentext Corporation | 2019] and development expenses, as a percentage of total revenues, remained stable at approximately 11% compared to prior fiscal year.\n\nOur research and development labour resources increased by 336 employees, from 3,331 employees at June 30, 2018 to 3,667 employees at June 30, 2019."
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": true,
+          "table_intact": false,
+          "answer": "As of June 30, 2019, Opentext Corporation had 3,667 employees involved in research and development activities.",
+          "abstained": false,
+          "confidence": 0.769,
+          "reasons": [],
+          "numeric_match": true,
+          "numeric_grounding": 1.0,
+          "nli_groundedness": 1.0,
+          "locator": "Opentext Corporation (2019) \u00b7 chunk 9",
+          "kind": "chunk",
+          "snippet": "[Opentext Corporation | 2019] and development expenses, as a percentage of total revenues, remained stable at approximately 11% compared to prior fiscal year.\n\nOur research and development labour resources increased by 336 employees, from 3,331 employees at June 30, 2018 to 3,667 employees at June 30, 2019."
+        },
+        "vectorless_tree": {
+          "retrieved_gold": true,
+          "table_intact": true,
+          "answer": "According to the financial report excerpt provided, the total number of research and development labor resources for Opentext Corporation as of June 30, 2019 was 518,035 thousand dollars. This can be found in the \"Research and development\" section of the financial report.",
+          "abstained": true,
+          "confidence": 0.414,
+          "reasons": [
+            "confidence 0.41 < 0.43 (weakest signal: lexical 0.31)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.3333,
+          "nli_groundedness": 0.5,
+          "locator": "Opentext Corporation (2019) \u00b7 % of Total Revenues: (intact table)",
+          "kind": "table",
+          "snippet": "[Opentext Corporation | 2019 | % of Total Revenues:]\n|                                                   | 2019       | 2018       | 2017       |\n|---------------------------------------------------|------------|------------|------------|\n| Research and development                         | 11.2%      | 11.5%      | 12.3%      |\n| Sales and marketing                              | 18.1%      | 18.8%      | 19.4%      |\n| General and administrative                        | 7.2%       | 7.3%       | 7.4%       |\n| Depreciation                                     | 3.4%       | 3.1%       | 2.8%       |\n| Amortization of acquired customer-based intangible assets| 6.6%      | 6.5%       | 6.6%       |\n| Special charges (recoveries)                      | 1.2%       | 1.0%       | 2.8%       |"
+        }
+      }
+    },
+    {
+      "question_id": "unans::finqa_test_580",
+      "subset": "FinQA",
+      "question": "What was the percentage decrease in the carrying value of securities purchased under agreements to resell for Goldman Sachs between December 31, 2014, and December 31, 2015, as reported in their 2015 Form 10-K?",
+      "answerable": false,
+      "gold_answer": "",
+      "arms": {
+        "dense": {
+          "retrieved_gold": false,
+          "table_intact": false,
+          "answer": "The percentage decrease in the carrying value of securities purchased under agreements to resell for Goldman Sachs between December 31, 2014, and December 31, 2015, as reported in their 2015 Form 10-K was approximately -1%. This can be seen from the information provided in the passage [2], where it states that \"the increase in our repurchase agreements relative to the daily average during 20",
+          "abstained": true,
+          "confidence": 0.267,
+          "reasons": [
+            "confidence 0.27 < 0.43 (weakest signal: grounded 0.00)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.375,
+          "nli_groundedness": 0.0,
+          "locator": "Goldman Sachs (2013) [GS] \u00b7 chunk 3",
+          "kind": "chunk",
+          "snippet": "[Goldman Sachs | 2013] o a decrease in other liabilities and accrued expenses of $ 26.35 billion , primarily due to the sale of a majority stake in both our americas reinsurance business in april 2013 and our european insurance business in december 2013 , and a decrease in collateralized financings of $ 9.24 billion , primarily due to firm financing activities .\nthis decrease was partially offset by an increase in payables to customers and counterparties of $ 10.21 billion .\nas of december 2013 , our total securities sold under agreements to repurchase , accounted for as collateralized financings , were $ 164.78 bil"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": false,
+          "table_intact": false,
+          "answer": "The carrying value of securities purchased under agreements to resell decreased from $171.81 billion in December 2014 to $164.78 billion in December 2015, representing a 5% decrease. This decrease is mainly attributed to a decrease in other liabilities and accrued expenses of $26.35 billion, primarily due to the sale of a majority stake in both our Americas Reinsurance Business in April 20",
+          "abstained": true,
+          "confidence": 0.355,
+          "reasons": [
+            "confidence 0.35 < 0.43 (weakest signal: grounded 0.00)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.7143,
+          "nli_groundedness": 0.0,
+          "locator": "Goldman Sachs (2013) [GS] \u00b7 chunk 4",
+          "kind": "chunk",
+          "snippet": "[Goldman Sachs | 2013] sold under agreements to repurchase , accounted for as collateralized financings , were $ 164.78 billion , which was 5% ( 5 % ) higher and 4% ( 4 % ) higher than the daily average amount of repurchase agreements during the quarter ended and year ended december 2013 , respectively .\nthe increase in our repurchase agreements relative to the daily average during 2013 was primarily due to an increase in client activity at the end of the period .\nas of december 2012 , our total securities sold under agreements to repurchase , accounted for as collateralized financings , were $ 171.81 billion , whic"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": false,
+          "table_intact": false,
+          "answer": "The percentage decrease in the carrying value of securities purchased under agreements to resell for Goldman Sachs between December 31, 2014, and December 31, 2015, as reported in their 2015 Form 10-K was -31.68%.",
+          "abstained": true,
+          "confidence": 0.238,
+          "reasons": [
+            "confidence 0.24 < 0.43 (weakest signal: grounded 0.00)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.4286,
+          "nli_groundedness": 0.0,
+          "locator": "Goldman Sachs (2014) [GS] \u00b7 Table: $ in millions | average for theyear ended december 2014 | average for theyear en (intact table)",
+          "kind": "table",
+          "snippet": "[Goldman Sachs | 2014 | Table: $ in millions | average for theyear ended december 2014 | average for theyear en]\n|    | $ in millions                | average for theyear ended december 2014   | average for theyear ended december 2013   |\n|---:|:-----------------------------|:------------------------------------------|:------------------------------------------|\n|  0 | u.s . dollar-denominated     | $ 134223                                  | $ 136824                                  |\n|  1 | non-u.s . dollar-denominated | 45410                                     | 45826                                     |\n|  2 | total                        | $ 179633                                  | $ 182650                                  |"
+        }
+      }
+    },
+    {
+      "question_id": "unans::finqa_test_13",
+      "subset": "FinQA",
+      "question": "Was the five-year cumulative total return of the peer group composed of companies like ACI Worldwide, Black Knight, and Fiserv, as listed in the 2019 annual report of Jack Henry & Associates, greater than that of the peer group from the previous year, which included MoneyGram International and Verifone, for the period ended June 30, 2019?",
+      "answerable": false,
+      "gold_answer": "",
+      "arms": {
+        "dense": {
+          "retrieved_gold": false,
+          "table_intact": false,
+          "answer": "Not enough evidence exists to determine if the five-year cumulative total return of the peer group was greater than that of the peer group from the previous year, which included MoneyGram International and Verifone, for the period ended June 30, 2019. The information provided does not include a comparison between the two groups' returns over the specified time frame.",
+          "abstained": true,
+          "confidence": 0.0,
+          "reasons": [
+            "model found no answer in the evidence"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.0,
+          "nli_groundedness": 0.0,
+          "locator": "Jack Henry Associates Inc (2019) \u00b7 chunk 2",
+          "kind": "chunk",
+          "snippet": "[Jack Henry Associates Inc | 2019] | $199,956 | $195,956 |\n| Payments  | $325,204    | $234,106    |\n| Goodwill, acquired during the year | 122 | 91,098 |\n| Goodwill, adjustments related to dispositions | \u2014 | \u2014 |\n| Ending balance | $325,326 | $325,204 |\n| Complementary | $128,769    | $122,403 |\n| Goodwill, acquired during the year | 12,893 | 6,499 |\n| Goodwill, adjustments related to dispositions | \u2014 | (113) |\n| Ending balance | $141,662 | $128,769 |\n\nGoodwill acquired during fiscal 2019 totaled $17,015, with $12,893 of that resulting from the purchase of BOLTS Technologies, Inc., $3,999 resulting from the purchase of Agileti"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": false,
+          "table_intact": false,
+          "answer": "Not enough evidence exists to determine if the five-year cumulative total return of the peer group was greater than that of the peer group from the previous year, which included MoneyGram International and Verifone, for the period ended June 30, 2019. The provided passage does not mention any comparison between the two peer groups or their respective cumulative total returns.",
+          "abstained": true,
+          "confidence": 0.0,
+          "reasons": [
+            "model found no answer in the evidence"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.0,
+          "nli_groundedness": 0.0,
+          "locator": "A. O. Smith (2010) [AOS] \u00b7 chunk 1",
+          "kind": "chunk",
+          "snippet": "[A. O. Smith | 2010] the graph below shows a five-year comparison of the cumulative shareholder return on the company's common stock with the cumulative total return of the s&p small cap 600 index and the russell 1000 index , both of which are published indices .\ncomparison of five-year cumulative total return from december 31 , 2005 to december 31 , 2010 assumes $ 100 invested with reinvestment of dividends period indexed returns .\n\n|    | company/index           |   baseperiod 12/31/05 |   baseperiod 12/31/06 |   baseperiod 12/31/07 |   baseperiod 12/31/08 |   baseperiod 12/31/09 |   12/31/10 |\n|---:|:----------"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": false,
+          "table_intact": false,
+          "answer": "Not enough evidence to determine if the five-year cumulative total return was greater than that of the peer group from the previous year. The information provided does not include a comparison between the two groups' returns.",
+          "abstained": true,
+          "confidence": 0.0,
+          "reasons": [
+            "model found no answer in the evidence"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.0,
+          "nli_groundedness": 0.0,
+          "locator": "Jack Henry Associates Inc (2019) \u00b7 NOTE 4. OTHER ASSETS (intact table)",
+          "kind": "table",
+          "snippet": "[Jack Henry Associates Inc | 2019 | NOTE 4. OTHER ASSETS]\n| Segment   | 2019         | 2018         |\n|-----------|--------------|--------------|\n|           | June 30,     |              |\n| Core      |              |              |\n| Beginning balance | $195,956 | $195,956 |\n| Goodwill, acquired during the year | 4,000 | \u2014 |\n| Goodwill, adjustments related to dispositions | \u2014 | \u2014 |\n| Ending balance | $199,956 | $195,956 |\n| Payments  | $325,204    | $234,106    |\n| Goodwill, acquired during the year | 122 | 91,098 |\n| Goodwill, adjustments related to dispositions | \u2014 | \u2014 |\n| Ending balance | $325,326 | $325,204 |\n| Complementary | $128,769    | $122,403 |\n| Goodwill, acquired during the year | 12,893 | 6,499 |\n| Goodwill, adjustments related to dispositions | \u2014 | (113) |\n| Ending balance | $141,662 | $128,769 |"
+        }
+      }
+    },
+    {
+      "question_id": "unans::finqa_test_304",
+      "subset": "FinQA",
+      "question": "What percentage of System Energy's receivables from the money pool in 2004 was utilized by money pool activity in terms of operating cash flows?",
+      "answerable": false,
+      "gold_answer": "",
+      "arms": {
+        "dense": {
+          "retrieved_gold": false,
+          "table_intact": false,
+          "answer": "Based on the information provided:\n\n- In 2004, the total receivable from the money pool was $1.5 billion.\n- The company uses 20% of its receivables from the money pool in operating activities.\n\nTherefore, the percentage of System Energy's receivables from the money pool in 2004 that was utilized by money pool activity in terms of operating cash flows is 20%.",
+          "abstained": true,
+          "confidence": 0.252,
+          "reasons": [
+            "confidence 0.25 < 0.43 (weakest signal: grounded 0.00)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.4,
+          "nli_groundedness": 0.0,
+          "locator": "Union Pacific Corporation (2011) [UNP] \u00b7 chunk 1",
+          "kind": "chunk",
+          "snippet": "[Union Pacific Corporation | 2011] nearly all of the remaining increase in fuel expense , reflecting a relatively flat year-over-year fuel consumption rate .\nf0b7 free cash flow 2013 cash generated by operating activities totaled $ 5.9 billion , yielding record free cash flow of $ 1.9 billion in 2011 .\nfree cash flow is defined as cash provided by operating activities ( adjusted for the reclassification of our receivables securitization facility ) , less cash used in investing activities and dividends paid .\nfree cash flow is not considered a financial measure under accounting principles generally accepted in the u.s .\n( gaap )"
+        },
+        "hybrid_rerank": {
+          "retrieved_gold": false,
+          "table_intact": false,
+          "answer": "Based on the information provided:\n\n- In 2004, Union Pacific Corporation reported that 5873 million dollars in receivables were securitized.\n- The question asks about the utilization of this receivable by money pool activity in terms of operating cash flows.\n\nAccording to the passage:\n\n\"receivables securitization facility [a] reflected a relatively flat year-over-year fuel consumption rate.\"\n\nTherefore, the percentage of System Energy's receivables",
+          "abstained": true,
+          "confidence": 0.264,
+          "reasons": [
+            "confidence 0.26 < 0.43 (weakest signal: lexical 0.20)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.5,
+          "nli_groundedness": 0.333,
+          "locator": "Union Pacific Corporation (2006) [UNP] \u00b7 chunk 4",
+          "kind": "chunk",
+          "snippet": "[Union Pacific Corporation | 2006] , and we have sufficient financial capacity to satisfy our current liabilities . financial condition cash flows millions of dollars 2006 2005 2004 .\n\n| cash flowsmillions of dollars | 2006 | 2005 | 2004 |\n| --- | --- | --- | --- |\n| cash provided by operating activities | $ 2880 | $ 2595 | $ 2257 |\n| cash used in investing activities | -2042 ( 2042 ) | -2047 ( 2047 ) | -1732 ( 1732 ) |\n| cash used in financing activities | -784 ( 784 ) | -752 ( 752 ) | -75 ( 75 ) |\n| net change in cash and cash equivalents | $ 54 | $ -204 ( 204 ) | $ 450 |\n\ncash provided by operating activities 2013 higher in"
+        },
+        "vectorless_tree": {
+          "retrieved_gold": false,
+          "table_intact": false,
+          "answer": "Based on the information provided:\n\n1. The question asks about the utilization of money pool activity in terms of operating cash flows for System Energy.\n2. From the data given, we can see that the \"accounts receivable net\" column shows a value of $895 for September 24, 2005.\n3. This amount represents the total amount of receivables from the money pool in 2005.\n4. The question then asks",
+          "abstained": true,
+          "confidence": 0.344,
+          "reasons": [
+            "confidence 0.34 < 0.43 (weakest signal: lexical 0.14)"
+          ],
+          "numeric_match": false,
+          "numeric_grounding": 0.25,
+          "nli_groundedness": 0.4,
+          "locator": "Union Pacific Corporation (2006) [UNP] \u00b7 Table: cash flowsmillions of dollars | 2006 | 2005 | 2004 (intact table)",
+          "kind": "table",
+          "snippet": "[Union Pacific Corporation | 2006 | Table: cash flowsmillions of dollars | 2006 | 2005 | 2004]\n| cash flowsmillions of dollars | 2006 | 2005 | 2004 |\n| --- | --- | --- | --- |\n| cash provided by operating activities | $ 2880 | $ 2595 | $ 2257 |\n| cash used in investing activities | -2042 ( 2042 ) | -2047 ( 2047 ) | -1732 ( 1732 ) |\n| cash used in financing activities | -784 ( 784 ) | -752 ( 752 ) | -75 ( 75 ) |\n| net change in cash and cash equivalents | $ 54 | $ -204 ( 204 ) | $ 450 |"
+        }
+      }
+    }
+  ]
+}

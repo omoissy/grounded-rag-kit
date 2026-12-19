@@ -41,10 +41,11 @@ Homepage = "https://github.com/omoissy/grounded-rag-kit"
 Issues = "https://github.com/omoissy/grounded-rag-kit/issues"
 
 [tool.setuptools.packages.find]
-include = ["grounded_rag*"]
+include = ["grounded_rag*", "benchmarks*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 110

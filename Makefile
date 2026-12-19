@@ -1,4 +1,4 @@
-.PHONY: demo-site install index ask eval eval-fixture bench test lint serve demo fetch docker
+.PHONY: demo-site install index ask eval eval-fixture bench bench-tables test lint serve demo fetch docker
 
 install:  ## install with demo + dev extras
 	pip install -e ".[app,dev]"
@@ -18,6 +18,9 @@ eval-fixture:  ## fast, deterministic, no model downloads (what CI runs); number
 
 bench:  ## the full study: ablations, CIs, calibration, figures, manifest (configs/bench.yaml)
 	grk bench --bench-config configs/bench.yaml
+
+bench-tables:  ## 6-arm financial table RAG benchmark on G4KMU/t2-ragbench -> results/t2_ragbench/, site/t2_ragbench.json
+	python -m benchmarks.t2_ragbench.eval_runner
 
 test:
 	pytest -q
